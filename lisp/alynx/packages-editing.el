@@ -102,7 +102,7 @@
   ;; No, don't do case insensitive replace.
   (case-fold-search nil))
 
-;; By default Emacs supports Xterm's `modifyOtherKeys`, however, newer terminal
+;; By default Emacs supports XTerm's `modifyOtherKeys`, however, newer terminal
 ;; emulators prefer kitty keyboard protocol.
 (use-package kkp
   :ensure t

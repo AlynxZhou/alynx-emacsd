@@ -12,8 +12,14 @@
   :bind (("C-c a" . org-agenda)
          ("C-c c" . org-capture)
          ("C-c l" . org-store-link))
+  ;; `org-hide` does not refresh its color automatically on theme toggling.
+  :hook ((enable-theme-functions . alynx/sync-org-hide-face))
   :config
   (make-directory org-directory t)
+  (defun alynx/sync-org-hide-face (&rest _)
+    (when (facep 'org-hide)
+      (set-face-attribute 'org-hide nil
+                          :foreground (face-background 'default nil t))))
   :custom
   (org-directory (expand-file-name "~/org"))
   (org-default-notes-file (expand-file-name "notes.org" org-directory))

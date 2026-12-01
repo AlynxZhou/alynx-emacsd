@@ -7,10 +7,16 @@
 
 (require 'alynx/utils)
 
+;; Follow the initial states in `early-init.el`.
 (defvar alynx/transparent nil
   "Whether frame transparency is enabled.")
+
 (defvar alynx/opacity 95
   "Opacity of all frames.")
+
+(defvar alynx/maximized t
+  "Whether frames are maximized.")
+
 (defun toggle-transparency ()
   "Toggle transparency for all frames."
   (interactive)
@@ -18,6 +24,7 @@
   (let ((key (if (featurep 'ns) 'alpha 'alpha-background))
         (value (if alynx/transparent alynx/opacity 100)))
     (modify-all-frames-parameters `((,key . ,value)))))
+
 ;; Emacs has a lowest opacity of 10 so we can safely accept `0`.
 (defun set-opacity (num)
   "Set opacity to NUM percents."
@@ -25,6 +32,15 @@
   (setq alynx/opacity (alynx/clamp num 0 100))
   (setq alynx/transparent nil)
   (toggle-transparency))
+
+(defun toggle-maximized ()
+  "Toggle maximized state for all frames.
+This differs from `toggle-frame-maximized', which only toggle selected frame."
+  (interactive)
+  (setq alynx/maximized (not alynx/maximized))
+  (modify-all-frames-parameters `((fullscreen . ,(if alynx/maximized
+                                                     'maximized
+                                                   nil)))))
 
 (when (featurep 'ns)
   (defun alynx/sync-ns-appearance (theme)

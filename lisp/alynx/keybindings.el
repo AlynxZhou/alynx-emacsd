@@ -81,7 +81,7 @@
 
 (global-set-key (kbd "C-c ,") 'edit-config)
 
-(global-set-key (kbd "C-c t a") 'toggle-transparency)
+(global-set-key (kbd "C-c t a") 'toggle-transparent)
 (global-set-key (kbd "C-c t m") 'toggle-maximized)
 
 (provide 'alynx/keybindings)

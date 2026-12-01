@@ -9,16 +9,16 @@
 
 ;; Follow the initial states in `early-init.el`.
 (defvar alynx/transparent nil
-  "Whether frame transparency is enabled.")
+  "Whether all frames are transparent.")
 
 (defvar alynx/opacity 95
   "Opacity of all frames.")
 
 (defvar alynx/maximized t
-  "Whether frames are maximized.")
+  "Whether all frames are maximized.")
 
-(defun toggle-transparency ()
-  "Toggle transparency for all frames."
+(defun toggle-transparent ()
+  "Toggle transparent state for all and future frames."
   (interactive)
   (setq alynx/transparent (not alynx/transparent))
   (let ((key (if (featurep 'ns) 'alpha 'alpha-background))
@@ -31,11 +31,11 @@
   (interactive `(,(read-number "Opacity (0-100): " alynx/opacity)))
   (setq alynx/opacity (alynx/clamp num 0 100))
   (setq alynx/transparent nil)
-  (toggle-transparency))
+  (toggle-transparent))
 
 (defun toggle-maximized ()
-  "Toggle maximized state for all frames.
-This differs from `toggle-frame-maximized', which only toggle selected frame."
+  "Toggle maximized state for all and future frames.
+Unlike `toggle-frame-maximized', which only toggles selected frame."
   (interactive)
   (setq alynx/maximized (not alynx/maximized))
   (modify-all-frames-parameters `((fullscreen . ,(if alynx/maximized

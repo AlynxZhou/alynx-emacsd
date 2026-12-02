@@ -67,6 +67,11 @@
 ;;
 ;; See <https://debbugs.gnu.org/cgi/bugreport.cgi?bug=61710>.
 (modify-all-frames-parameters '((fullscreen . maximized)
+                                ;; Initial size when unmaximized. Extra columns
+                                ;; and lines are required for things like gutter,
+                                ;; header line, mode line and minibuffer, etc.
+                                (width . 88)
+                                (height . 36)
                                 ;; NOTE: `alpha-background` does not work with
                                 ;; fullscreen.
                                 (alpha-background . 100)

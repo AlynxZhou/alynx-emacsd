@@ -268,6 +268,16 @@
 ;;   :disabled t
 ;;   :defer 1)
 
+;; Though I hardly use terminal emulator in Emacs, sometimes I still need one.
+(use-package ghostel
+  :ensure t
+  :defer 1
+  :bind (:map ghostel-semi-char-mode-map
+         ("C-s"  . consult-line))
+  :config
+  (add-to-list 'ghostel-eval-cmds
+               '("magit-status-setup-buffer" magit-status-setup-buffer)))
+
 (provide 'alynx/packages-general)
 
 ;;; packages-general.el ends here.

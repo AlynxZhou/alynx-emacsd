@@ -203,26 +203,6 @@
   (dired-dwim-target t)
   (dired-listing-switches "-alh --group-directories-first"))
 
-;; See <https://git.savannah.gnu.org/cgit/emacs.git/tree/admin/notes/tree-sitter/starter-guide?h=feature/tree-sitter>.
-;;
-;; Building <https://github.com/casouri/tree-sitter-module/> is needed, because
-;; the release is not up to date sometimes.
-;;
-;; Articles from the feature author are also helpful.
-;;
-;; See <https://archive.casouri.cc/note/2023/tree-sitter-in-emacs-29/>.
-;;
-;; See <https://archive.casouri.cc/note/2023/tree-sitter-starter-guide/>.
-(use-package treesit
-  :config
-  ;; Well, `c-ts-mode` not works well sometimes.
-  ;; (add-to-list 'major-mode-remap-alist '(c-mode . c-ts-mode))
-  ;; (add-to-list 'major-mode-remap-alist '(c++-mode . c++-ts-mode))
-  (add-to-list 'major-mode-remap-alist '(python-mode . python-ts-mode))
-  (add-to-list 'major-mode-remap-alist '(css-mode . css-ts-mode))
-  :custom
-  (treesit-extra-load-path `(,(locate-user-emacs-file ".local/treesit"))))
-
 ;; Save customization data in a specific file, without littering my init files.
 (use-package cus-edit
   :config
@@ -277,6 +257,50 @@
   :config
   (add-to-list 'ghostel-eval-cmds
                '("magit-status-setup-buffer" magit-status-setup-buffer)))
+
+;; Magit and `gptel` uses this, and we need to redirect its files.
+(use-package transient
+  :ensure t
+  :defer t
+  :custom
+  (transient-history-file (locate-user-emacs-file ".local/transient/history.el"))
+  (transient-levels-file (locate-user-emacs-file ".local/transient/levels.el"))
+  (transient-values-file (locate-user-emacs-file ".local/transient/values.el")))
+
+;; If you want to use self-host LLMs with Ollama, see `unused.el`.
+;; (use-package gptel
+;;   :ensure t
+;;   :disabled t
+;;   :defer 1
+;;   :custom
+;;   (gptel-backend (gptel-make-deepseek "DeepSeek"
+;;                    :stream t
+;;                    :key 'gptel-api-key-from-auth-source
+;;                    :models '(deepseek-flash))))
+
+;; It turns out I never use Emacs for email.
+;; (use-package mu4e
+;;   :load-path (lambda ()
+;;                (if (alynx/macosp)
+;;                    "/opt/homebrew/share/emacs/site-lisp/mu/mu4e"
+;;                  "/usr/share/emacs/site-lisp/mu4e"))
+;;   :disabled t
+;;   :defer 1
+;;   :custom
+;;   (mail-user-agent 'mu4e)
+;;   (mu4e-maildir "~/Mail/gmail")
+;;   (mu4e-get-mail-command "mbsync -a")
+;;   (mu4e-index-lazy-check t)
+;;   (mu4e-update-interval 300)
+;;   (mu4e-compose-reply-to-address "alynx.zhou@gmail.com")
+;;   (mu4e-sent-folder "/[Gmail]/Sent Mail")
+;;   (mu4e-drafts-folder "/[Gmail]/Drafts")
+;;   (mu4e-trash-folder  "/[Gmail]/Trash")
+;;   (mu4e-refile-folder "/[Gmail]/All Mail")
+;;   (mu4e-compose-format-flowed nil)
+;;   (mu4e-use-fancy-chars t)
+;;   (user-mail-address "alynx.zhou@gmail.com")
+;;   (user-full-name "Alynx Zhou"))
 
 (provide 'alynx/packages-general)
 

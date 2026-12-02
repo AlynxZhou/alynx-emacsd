@@ -33,6 +33,26 @@
   ;; `C-j` is used by `join-next-line`.
   :bind (("C-c C-j" . eval-print-last-sexp)))
 
+;; See <https://git.savannah.gnu.org/cgit/emacs.git/tree/admin/notes/tree-sitter/starter-guide?h=feature/tree-sitter>.
+;;
+;; Building <https://github.com/casouri/tree-sitter-module/> is needed, because
+;; the release is not up to date sometimes.
+;;
+;; Articles from the feature author are also helpful.
+;;
+;; See <https://archive.casouri.cc/note/2023/tree-sitter-in-emacs-29/>.
+;;
+;; See <https://archive.casouri.cc/note/2023/tree-sitter-starter-guide/>.
+(use-package treesit
+  :config
+  ;; Well, `c-ts-mode` does not work well sometimes.
+  ;; (add-to-list 'major-mode-remap-alist '(c-mode . c-ts-mode))
+  ;; (add-to-list 'major-mode-remap-alist '(c++-mode . c++-ts-mode))
+  (add-to-list 'major-mode-remap-alist '(python-mode . python-ts-mode))
+  (add-to-list 'major-mode-remap-alist '(css-mode . css-ts-mode))
+  :custom
+  (treesit-extra-load-path `(,(locate-user-emacs-file ".local/treesit"))))
+
 ;; It turns out that if I enable `c-ts-mode` here it will automatically remap
 ;; all C files to itself, I don't want this.
 ;; (use-package c-ts-mode

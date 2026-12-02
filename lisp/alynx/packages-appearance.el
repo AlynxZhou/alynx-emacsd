@@ -476,15 +476,6 @@
 ;;   :ensure t
 ;;   :defer t)
 
-;; Magit and `gptel` uses this, and we need to redirect its files.
-(use-package transient
-  :ensure t
-  :defer t
-  :custom
-  (transient-history-file (locate-user-emacs-file ".local/transient/history.el"))
-  (transient-levels-file (locate-user-emacs-file ".local/transient/levels.el"))
-  (transient-values-file (locate-user-emacs-file ".local/transient/values.el")))
-
 (provide 'alynx/packages-appearance)
 
 ;;; packages-appearance.el ends here.

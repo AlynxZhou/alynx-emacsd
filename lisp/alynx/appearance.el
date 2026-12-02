@@ -28,7 +28,7 @@
 ;; Emacs has a lowest opacity of 10 so we can safely accept `0`.
 (defun set-opacity (num)
   "Set opacity to NUM percents."
-  (interactive `(,(read-number "Opacity (0-100): " alynx/opacity)))
+  (interactive `(,(read-number "Opacity (0-100): " 95)))
   (setq alynx/opacity (alynx/clamp num 0 100))
   (setq alynx/transparent nil)
   (toggle-transparent))

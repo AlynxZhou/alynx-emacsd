@@ -12,6 +12,10 @@
   "Check whether current system is macOS."
   (eq system-type 'darwin))
 
+(defun alynx/windowsp ()
+  "Check whether current system is Windows."
+  (eq system-type 'windows-nt))
+
 (defun alynx/clamp (num low high)
   "Clamp NUM between LOW and HIGH."
   (max low (min num high)))

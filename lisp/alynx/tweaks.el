@@ -21,6 +21,17 @@
                        (if (> gcs-done 1) "collections" "collection"))
                (emacs-init-time "%.2fs")))))
 
+;; Ensure a GUI frame after restarting Emacs daemon in a GUI frame.
+(advice-add 'restart-emacs :before
+            (lambda (&rest _)
+              (when (and (daemonp) (display-graphic-p))
+                (call-process "nohup" nil 0 nil "sh" "-c"
+                              (concat "sleep 1; "
+                                      "for i in $(seq 1 30); do "
+                                      "emacsclient --create-frame --no-wait && break; "
+                                      "sleep 0.5; "
+                                      "done")))))
+
 (if (alynx/macosp)
     (add-to-list 'load-path "/opt/homebrew/share/emacs/site-lisp/")
   (add-to-list 'load-path "/usr/share/emacs/site-lisp/"))

@@ -136,6 +136,8 @@
 
 (require 'alynx/packages-magit)
 
+(require 'alynx/packages-misc)
+
 (provide 'alynx/packages)
 
 ;;; packages.el ends here.

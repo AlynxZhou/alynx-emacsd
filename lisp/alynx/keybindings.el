@@ -75,6 +75,10 @@
 (global-set-key (kbd "M-o") 'open-previous-line)
 (global-set-key (kbd "C-S-o") 'open-previous-line)
 
+;; Actually this is the default keybinding, I write it down here to remind me
+;; this is very useful on re-formatting block comments into `fill-column`.
+(global-set-key (kbd "M-q") 'fill-paragraph)
+
 (global-set-key (kbd "C-c M-f") 'find-sibling-file-other-window)
 
 (global-set-key (kbd "C-c s") 'show-file-path)

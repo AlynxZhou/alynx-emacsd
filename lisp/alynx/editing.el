@@ -11,10 +11,32 @@
 ;; Atom, I typically join next line into current line.
 ;;
 ;; See <https://emacsredux.com/blog/2013/05/30/joining-lines/>.
+;; (defun join-next-line ()
+;;   "Join the current line with the next line."
+;;   (interactive)
+;;   (join-line 1))
+;; An advanced version, which removes comment prefix.
 (defun join-next-line ()
-  "Join the current line with the next line."
+  "Join the current line with the next line.
+
+If joining two comment lines, remove the comment prefix from the next line."
   (interactive)
-  (join-line 1))
+  (let ((in-comments (save-excursion (end-of-line) (nth 4 (syntax-ppss))))
+        (cjk-regexp "\\(?:\\cc\\|\\cj\\|\\ch\\)"))
+    (join-line 1)
+    (when (and in-comments comment-start-skip)
+      (let ((prefix-regexp (concat "[ \t]*\\(?:"
+                                   comment-start-skip
+                                   "\\|\\*+\\(?:[ \t]+\\|$\\)\\)")))
+        (when (and (not (looking-at "[ \t]*\\*/"))
+                   (looking-at prefix-regexp))
+          (replace-match ""))))
+    ;; Remove spaces between lines first, then fix spaces if both sides are
+    ;; non-CJK characters.
+    (delete-horizontal-space)
+    (unless (and (looking-back cjk-regexp (line-beginning-position))
+                 (looking-at cjk-regexp))
+      (fixup-whitespace))))
 
 ;; See <https://emacsredux.com/blog/2013/05/22/smarter-navigation-to-the-beginning-of-a-line/>.
 ;;

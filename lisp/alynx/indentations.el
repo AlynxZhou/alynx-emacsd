@@ -136,6 +136,7 @@
               web-mode-style-padding)
     (yaml-mode yaml-indent-offset))
   "Indent offset variables of different major modes.
+
 If a major mode has different indent offset variables, all of them will be set
 in order.")
 
@@ -151,6 +152,7 @@ in order.")
 ;; can quote but evaluate selected elements.
 (defun set-indent-offset (num)
   "Set indent offset to NUM chars.
+
 If NUM is negative, indent offset will be nil."
   (interactive `(,(read-number "Indent offset (chars): " 8)))
   (dolist (mode-indent-offset (alynx/get-mode-indent-offsets))
@@ -164,6 +166,7 @@ If NUM is negative, indent offset will be nil."
 
 (defun indent-tabs (num)
   "Mark this buffer to indent with tabs and set indent offset to NUM chars.
+
 If NUM is negative, indent offset will be nil."
   (interactive `(,(read-number "Indent offset (chars): " 8)))
   (indent-tabs-mode 1)
@@ -171,6 +174,7 @@ If NUM is negative, indent offset will be nil."
 
 (defun indent-spaces (num)
   "Mark this buffer to indent with spaces and set indent offset to NUM chars.
+
 If NUM is negative, indent offset will be nil."
   (interactive `(,(read-number "Indent offset (chars): " 8)))
   (indent-tabs-mode -1)

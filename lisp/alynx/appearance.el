@@ -36,6 +36,7 @@
 
 (defun toggle-maximized ()
   "Toggle maximized state for all and future frames.
+
 Unlike `toggle-frame-maximized', which only toggles selected frame."
   (interactive)
   (setq alynx/maximized (not alynx/maximized))

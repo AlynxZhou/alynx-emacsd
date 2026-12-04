@@ -8,6 +8,7 @@
 (require 'alynx/utils)
 
 ;; Follow the initial states in `early-init.el`.
+
 (defvar alynx/transparent nil
   "Whether all frames are transparent.")
 

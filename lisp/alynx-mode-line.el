@@ -307,7 +307,13 @@ order provided)."
   "Display the position of the cursor in the current buffer."
   (when alynx-mode-line-show-cursor-position
     (alynx-mode-line--concat-with-separator
-     (format-mode-line (concat "%l:%c " (number-to-string (point)) " %p")))))
+     (format-mode-line "%l:%c")
+     " "
+     ;; Cursor point is a little bit useless and takes too much room.
+     ;; (number-to-string (point))
+     ;; " "
+     ;; The correct way to limit `Bottom` to `Bot`, see `mode-line-position`.
+     (format-mode-line '(-3 "%p")))))
 
 (defun alynx-mode-line--segment-word-count ()
   "Display the number of words in the current buffer or region in text mode."
@@ -443,20 +449,20 @@ Counts will be returned in an alist as the `cdr' of the following keys:
            (let-alist (alynx-mode-line--checker-flycheck-count)
              (cond
               ((> .error-count 0)
-               (propertize (concat "Error " (number-to-string .all-count))
+               (propertize (concat "E " (number-to-string .all-count))
                            'face 'alynx-mode-line-face-status-error))
               ((> .warning-count 0)
-               (propertize (concat "Warning " (number-to-string .all-count))
+               (propertize (concat "W " (number-to-string .all-count))
                            'face 'alynx-mode-line-face-status-warning))
               ((> .info-count 0)
-               (propertize (concat "Info " (number-to-string .all-count))
+               (propertize (concat "I " (number-to-string .all-count))
                            'face 'alynx-mode-line-face-status-info))
               ((zerop .all-count) nil))))
           ;; ('running "Checking")
           ;; Hide this and if not running.
           ;; ('no-checker nil)
           ('errored
-           (propertize (concat "Error")
+           (propertize (concat "E")
                        'face 'alynx-mode-line-face-status-error))
           ('interrupted "Paused"))))
 
@@ -512,13 +518,13 @@ Counts will be returned in an alist as the cdr of the following keys:
                               (flymake-reporting-backends))
               "Checking")
              ((> .error-count 0)
-              (propertize (concat "Error " (number-to-string .all-count))
+              (propertize (concat "E " (number-to-string .all-count))
                           'face 'alynx-mode-line-face-status-error))
              ((> .warning-count 0)
-              (propertize (concat "Warning " (number-to-string .all-count))
+              (propertize (concat "W " (number-to-string .all-count))
                           'face 'alynx-mode-line-face-status-warning))
              ((> .info-count 0)
-              (propertize (concat "Info " (number-to-string .all-count))
+              (propertize (concat "I " (number-to-string .all-count))
                           'face 'alynx-mode-line-face-status-info)))))))
 
 (defun alynx-mode-line--segment-checker-flymake ()

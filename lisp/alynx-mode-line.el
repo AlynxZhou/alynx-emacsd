@@ -459,10 +459,10 @@ Counts will be returned in an alist as the `cdr' of the following keys:
                            'face 'alynx-mode-line-face-status-info))
               ((zerop .all-count) nil))))
           ;; ('running "Checking")
-          ;; Hide this and if not running.
+          ;; Hide this if not running.
           ;; ('no-checker nil)
           ('errored
-           (propertize (concat "E")
+           (propertize (concat "Error")
                        'face 'alynx-mode-line-face-status-error))
           ('interrupted "Paused"))))
 
@@ -514,9 +514,9 @@ Counts will be returned in an alist as the cdr of the following keys:
                    (flymake-is-running))
           (let-alist (alynx-mode-line--checker-flymake-count)
             (cond
-             ((seq-difference (flymake-running-backends)
-                              (flymake-reporting-backends))
-              "Checking")
+             ;; ((seq-difference (flymake-running-backends)
+             ;;                  (flymake-reporting-backends))
+             ;;  "Checking")
              ((> .error-count 0)
               (propertize (concat "E " (number-to-string .all-count))
                           'face 'alynx-mode-line-face-status-error))

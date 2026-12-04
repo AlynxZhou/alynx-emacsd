@@ -360,7 +360,7 @@
          (nxml-mode . rainbow-mode)
          (yaml-ts-mode . rainbow-mode))
   :config
-  ;; FIXME: To make `flycheck` happy, before we fix `:functions`.
+  ;; FIXME: To make Flycheck happy, before we fix `:functions`.
   (declare-function rainbow-x-color-luminance "rainbow-mode" (color))
   ;; Using overlay so it has higher priority than `hl-line`. After Emacs 29 we
   ;; have fantastic optimizations about overlay so it won't be a problem.
@@ -449,7 +449,7 @@
 ;;   ;;   (setq svg-lib-style-default (svg-lib-style-compute-default)))
 ;;   ;; Maybe use with hooks.
 ;;   :config
-;;   ;; Make byte-compiler happy (for flycheck) until `:functions` really works.
+;;   ;; Make byte-compiler happy (for Flycheck) until `:functions` really works.
 ;;   (declare-function global-svg-tag-mode "svg-tag-mode" (&optional arg))
 ;;   (declare-function svg-tag-mode "svg-tag-mode" (&optional arg))
 ;;   ;; (global-svg-tag-mode 1)

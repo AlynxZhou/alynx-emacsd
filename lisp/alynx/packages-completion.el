@@ -107,18 +107,24 @@
   ;; Enable automatic preview at point in the `*Completions*` buffer. This is
   ;; relevant when you use the default completion UI.
   :hook ((completion-list-mode . consult-preview-at-point-mode))
-  ;; Make flycheck happy.
+  ;; Make Flycheck happy.
   :functions (consult--customize-put)
   :config
-  ;; Optionally tweak the register preview window.
-  ;; This adds thin lines, sorting and hides the mode line of the window.
+  ;; Optionally tweak the register preview window. This adds thin lines, sorts
+  ;; and hides the mode line of the window.
   (advice-add 'register-preview :override 'consult-register-window)
   ;; Press `C-s` twice to search last item.
-  (defvar my-consult-line-map
+  (defvar alynx/consult-line-map
     (let ((map (make-sparse-keymap)))
       (define-key map (kbd "C-s") 'previous-history-element)
       map))
-  (consult-customize consult-line :keymap my-consult-line-map)
+  (consult-customize consult-line :keymap alynx/consult-line-map)
+  ;; Press `C-M-s` twice to ripgrep last item.
+  (defvar alynx/consult-ripgrep-map
+    (let ((map (make-sparse-keymap)))
+      (define-key map (kbd "C-M-s") 'previous-history-element)
+      map))
+  (consult-customize consult-ripgrep :keymap alynx/consult-ripgrep-map)
   :custom
   ;; Optionally configure the register formatting. This improves the register
   ;; preview for `consult-register`, `consult-register-load`,
@@ -128,8 +134,8 @@
   ;; Use Consult to select xref locations with preview.
   (xref-show-xrefs-function 'consult-xref)
   (xref-show-definitions-function 'consult-xref)
-  ;; Optionally configure the narrowing key.
-  ;; Both `<` and `C-+` work reasonably well.
+  ;; Optionally configure the narrowing key. Both `<` and `C-+` work reasonably
+  ;; well.
   (consult-narrow-key "<")
   ;; HACK: `consult-line` cannot handle font face of `highlight-indent-guides`
   ;; properly, and I don't really need syntax highlight in search candidates,

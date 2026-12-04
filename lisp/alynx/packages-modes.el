@@ -48,6 +48,8 @@
   ;; Well, `c-ts-mode` does not work well sometimes.
   ;; (add-to-list 'major-mode-remap-alist '(c-mode . c-ts-mode))
   ;; (add-to-list 'major-mode-remap-alist '(c++-mode . c++-ts-mode))
+  (add-to-list 'major-mode-remap-alist '(js-mode . js-ts-mode))
+  (add-to-list 'major-mode-remap-alist '(javascript-mode . js-ts-mode))
   (add-to-list 'major-mode-remap-alist '(python-mode . python-ts-mode))
   (add-to-list 'major-mode-remap-alist '(css-mode . css-ts-mode))
   :custom
@@ -62,6 +64,10 @@
 ;;   :custom
 ;;   (c-ts-mode-indent-style 'linux))
 
+(use-package js-ts-mode
+  :mode (("\\.js\\'" . js-ts-mode)
+         ("\\.mjs\\'" . js-ts-mode)))
+
 (use-package json-ts-mode
   :mode (("\\.bowerrc\\'" . json-ts-mode)
          ("\\.jshintrc\\'" . json-ts-mode)
@@ -70,6 +76,10 @@
 
 (use-package typescript-ts-mode
   :mode (("\\.ts\\'" . typescript-ts-mode)))
+
+(use-package tsx-ts-mode
+  :mode (("\\.jsx\\'" . tsx-ts-mode)
+         ("\\.tsx\\'" . tsx-ts-mode)))
 
 (use-package yaml-ts-mode
   :mode (("\\.yml\\'" . yaml-ts-mode)
@@ -89,26 +99,30 @@
 
 ;; External modes and tools for different languages.
 
-(use-package js2-mode
-  :ensure t
-  :hook ((js2-mode . js2-imenu-extras-mode))
-  :mode (("\\.js\\'" . js2-mode)
-         ("\\.mjs\\'" . js2-mode)))
+;; I don't see anything helpful to me in `js2-mode`. I never use its fancy
+;; features, I don't expect syntax checker to run on every key press. It causes
+;; more crashes than features. So I switch to `js-ts-mode`.
 
-(use-package js2-refactor
-  :ensure t
-  :config
-  (js2r-add-keybindings-with-prefix "C-c C-r")
-  :hook ((js2-mode . js2-refactor-mode))
-  :bind (:map js2-mode-map ("C-k" . js2r-kill)))
+;; (use-package js2-mode
+;;   :ensure t
+;;   :hook ((js2-mode . js2-imenu-extras-mode))
+;;   :mode (("\\.js\\'" . js2-mode)
+;;          ("\\.mjs\\'" . js2-mode)))
 
-(use-package xref-js2
-  :ensure t
-  :hook ((js2-mode . (lambda ()
-                       (add-hook 'xref-backend-functions
-                                 'xref-js2-xref-backend nil t))))
-  :bind (:map js-mode-map ("M-." . nil))
-  :custom (xref-js2-search-program 'rg))
+;; (use-package js2-refactor
+;;   :ensure t
+;;   :config
+;;   (js2r-add-keybindings-with-prefix "C-c C-r")
+;;   :hook ((js2-mode . js2-refactor-mode))
+;;   :bind (:map js2-mode-map ("C-k" . js2r-kill)))
+
+;; (use-package xref-js2
+;;   :ensure t
+;;   :hook ((js2-mode . (lambda ()
+;;                        (add-hook 'xref-backend-functions
+;;                                  'xref-js2-xref-backend nil t))))
+;;   :bind (:map js-mode-map ("M-." . nil))
+;;   :custom (xref-js2-search-program 'rg))
 
 ;; Emacs now has internal `json-ts-mode`, should be enough for me.
 ;; (use-package json-mode

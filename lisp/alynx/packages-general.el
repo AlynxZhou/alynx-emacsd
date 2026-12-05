@@ -247,7 +247,8 @@
   :ensure t
   :defer 1
   :bind (:map ghostel-semi-char-mode-map
-         ("C-s"  . consult-line))
+              ("C-s"  . consult-line))
+  :hook ((ghostel-mode . (lambda () (setq show-trailing-whitespace nil))))
   :config
   (add-to-list 'ghostel-eval-cmds
                '("magit-status-setup-buffer" magit-status-setup-buffer)))

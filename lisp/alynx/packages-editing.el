@@ -130,6 +130,11 @@
   :config
   (whole-line-or-region-global-mode 1))
 
+(use-package expand-region
+  :ensure t
+  :bind (("C-=" . er/expand-region)
+         ("M-r" . er/expand-region)))
+
 ;; Redo like most editors.
 (use-package undo-tree
   :ensure t

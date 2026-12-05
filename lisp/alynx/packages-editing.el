@@ -130,10 +130,16 @@
   :config
   (whole-line-or-region-global-mode 1))
 
-(use-package expand-region
+;; (use-package expand-region
+;;   :ensure t
+;;   :bind (("C-=" . er/expand-region)
+;;          ("M-r" . er/expand-region)))
+
+;; Modern alternative to `expand-region`, supports tree-sitter.
+(use-package expreg
   :ensure t
-  :bind (("C-=" . er/expand-region)
-         ("M-r" . er/expand-region)))
+  :bind (("C-=" . expreg-expand)
+         ("C--" . expreg-contract)))
 
 ;; Redo like most editors.
 (use-package undo-tree

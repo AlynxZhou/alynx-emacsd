@@ -26,7 +26,7 @@
   (completion-styles '(orderless basic))
   (completion-category-overrides '((file . ((styles . (partial-completion))))))
   ;; Allow escape space with backslash.
-  (orderless-component-separator 'orderless-escapable-split-on-space))
+  (orderless-component-separator 'orderless-escapable-split))
 
 (use-package marginalia
   :ensure t

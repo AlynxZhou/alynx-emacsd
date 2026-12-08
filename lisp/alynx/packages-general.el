@@ -69,9 +69,19 @@
   ;;
   ;; By default Emacs will jump a half screen if your cursor is out of screen,
   ;; this makes it behave like other editors, but sometimes it still jumps.
-  (scroll-margin 3)
+  ;;
+  ;; Value greater than 100 means never recenter on scrolling.
   (scroll-conservatively 101)
+  ;; Scroll by line.
+  (scroll-step 1)
+  (scroll-margin 0)
+  ;; Scroll by column.
+  (hscroll-step 1)
+  (hscroll-margin 0)
+  ;; Try to keep cursor relative position when using `C-v` / `M-v`.
   (scroll-preserve-screen-position t)
+  ;; Reduce CPU usage on scrolling, because I never handle very tall line like
+  ;; inline images.
   (auto-window-vscroll nil)
   ;; Scaling text decorations supported in Emacs 32.
   (underline-line-scaling-flag t)

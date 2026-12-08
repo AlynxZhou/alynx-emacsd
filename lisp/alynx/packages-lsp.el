@@ -42,6 +42,11 @@
   :hook ((prog-mode . lsp-bridge-mode)
          (nxml-mode . lsp-bridge-mode)
          (yaml-ts-mode . lsp-bridge-mode))
+  :config
+  ;; Workaround for macOS crash due to holding closed font reference, the
+  ;; original function is only for Linux.
+  (when (alynx/macosp)
+    (advice-add 'acm-frame-restore-font :override 'ignore))
   :custom
   ;; Latest typescript compiler is rewritten by go, which does not provide
   ;; `tsserver`, instead, `tsc --lsp` should be used, however, currently

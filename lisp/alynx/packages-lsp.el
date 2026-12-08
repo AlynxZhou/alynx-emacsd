@@ -10,7 +10,8 @@
 ;; Dependency of `lsp-bridge`.
 (use-package yasnippet
   :ensure t
-  :hook ((prog-mode . yas-minor-mode))
+  :hook
+  ((prog-mode . yas-minor-mode))
   :config
   ;; OK, I finally give up, maybe I need to sync snippets so don't exclude them.
   (make-directory (locate-user-emacs-file "snippets/") t))
@@ -39,9 +40,10 @@
 (use-package lsp-bridge
   ;; This is not in MELPA and installed as submodules.
   :load-path "site-lisp/lsp-bridge/"
-  :hook ((prog-mode . lsp-bridge-mode)
-         (nxml-mode . lsp-bridge-mode)
-         (yaml-ts-mode . lsp-bridge-mode))
+  :hook
+  ((prog-mode . lsp-bridge-mode)
+   (nxml-mode . lsp-bridge-mode)
+   (yaml-ts-mode . lsp-bridge-mode))
   :config
   ;; Workaround for macOS crash due to holding closed font reference, the
   ;; original function is only for Linux.

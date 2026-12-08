@@ -13,7 +13,8 @@
 ;; config that does not belong to any package and you want to manage them with
 ;; `use-package`.
 (use-package emacs
-  :hook ((minibuffer-setup . cursor-intangible-mode))
+  :hook
+  ((minibuffer-setup . cursor-intangible-mode))
   ;; Some files does not have a major mode, and I don't want to define a major
   ;; mode for it, so just use `lambda` for them.
   ;;
@@ -21,11 +22,12 @@
   ;; add all needed settings here.
   ;;
   ;; When Magit is used, `COMMIT_EDITMSG` is handled by `git-commit-mode`.
-  :mode (("COMMIT_EDITMSG\\'" . (lambda () (set-fill-column-indicator 72)))
-         ;; It's a little bit strange that SUSE use 66 in changes files.
-         ("\\.changes\\'" . (lambda () (set-fill-column-indicator 66)))
-         ;; `osc` generate temp files for `vc`.
-         ("\\.changes\\.vctmp\\." . (lambda () (set-fill-column-indicator 66))))
+  :mode
+  (("COMMIT_EDITMSG\\'" . (lambda () (set-fill-column-indicator 72)))
+   ;; It's a little bit strange that SUSE use 66 in changes files.
+   ("\\.changes\\'" . (lambda () (set-fill-column-indicator 66)))
+   ;; `osc` generate temp files for `vc`.
+   ("\\.changes\\.vctmp\\." . (lambda () (set-fill-column-indicator 66))))
   :config
   ;; Contrary to what many Emacs users have in their configs, you only need this
   ;; to make UTF-8 the default coding system.
@@ -115,9 +117,10 @@
   (server-log nil))
 
 (use-package window
-  :bind (("C-c C-v" . scroll-other-window)
-         ("C-c M-v" . scroll-other-window-down)
-         ("C-c b" . switch-to-buffer-other-window)))
+  :bind
+  (("C-c C-v" . scroll-other-window)
+   ("C-c M-v" . scroll-other-window-down)
+   ("C-c b" . switch-to-buffer-other-window)))
 
 (use-package windmove
   :demand t
@@ -146,8 +149,9 @@
 
 (use-package project
   ;; I hardly do single-file compiling.
-  :bind (("C-x c" . project-compile)
-         ("<f9>" . project-compile))
+  :bind
+  (("C-x c" . project-compile)
+   ("<f9>" . project-compile))
   :custom
   (project-list-file (locate-user-emacs-file ".local/projects.eld")))
 
@@ -198,7 +202,8 @@
   (ls-lisp-dirs-first t))
 
 (use-package dired
-  :hook ((dired-mode . diff-hl-dired-mode))
+  :hook
+  ((dired-mode . diff-hl-dired-mode))
   :custom
   (dired-dwim-target t)
   (dired-listing-switches "-alh --group-directories-first"))
@@ -215,14 +220,16 @@
 (use-package ibuffer
   ;; The default Buffer List is ugly, it is said no one uses it except RMS, so
   ;; replace it with IBuffer. However I don't use them either.
-  :bind (("C-x C-b" . ibuffer))
+  :bind
+  (("C-x C-b" . ibuffer))
   :custom
   (ibuffer-use-other-window t))
 
 (use-package profiler
-  :bind (("C-c p b" . profiler-start)
-         ("C-c p e" . profiler-stop)
-         ("C-c p r" . profiler-report)))
+  :bind
+  (("C-c p b" . profiler-start)
+   ("C-c p e" . profiler-stop)
+   ("C-c p r" . profiler-report)))
 
 ;; Built-in shell written in Emacs Lisp. I hardly use this, but it has a dir.
 (use-package eshell
@@ -246,9 +253,11 @@
 (use-package ghostel
   :ensure t
   :defer 1
-  :bind (:map ghostel-semi-char-mode-map
-              ("C-s"  . consult-line))
-  :hook ((ghostel-mode . (lambda () (setq show-trailing-whitespace nil))))
+  :bind
+  (:map ghostel-semi-char-mode-map
+        ("C-s"  . consult-line))
+  :hook
+  ((ghostel-mode . (lambda () (setq show-trailing-whitespace nil))))
   :config
   (add-to-list 'ghostel-eval-cmds
                '("magit-status-setup-buffer" magit-status-setup-buffer)))

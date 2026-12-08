@@ -60,10 +60,11 @@
 ;; Built-in minor mode to display column ruler.
 (use-package display-fill-column-indicator
   ;; I only use this in `prog-mode`.
-  :hook ((prog-mode . display-fill-column-indicator-mode)
-         (nxml-mode . display-fill-column-indicator-mode)
-         (yaml-ts-mode . display-fill-column-indicator-mode)
-         (conf-unix-mode . display-fill-column-indicator-mode))
+  :hook
+  ((prog-mode . display-fill-column-indicator-mode)
+   (nxml-mode . display-fill-column-indicator-mode)
+   (yaml-ts-mode . display-fill-column-indicator-mode)
+   (conf-unix-mode . display-fill-column-indicator-mode))
   ;; Currently there are still some problems that preventing us from using
   ;; stipple as fill column indicator:
   ;; 	- If you scale text to some values of width, there is a Emacs bug that it
@@ -71,7 +72,8 @@
   ;; 	- It does not use a buffer-local face, so scaling text in one buffer will
   ;; 	  affect another.
   ;; 	- I don't know how to make the initial state correct.
-  ;; :functions (alynx/make-bar-stipple alynx/update-window-fill-column-indicator)
+  ;; :functions
+  ;; (alynx/make-bar-stipple alynx/update-window-fill-column-indicator)
   :config
   ;; (defun alynx/make-bar-stipple (left fill)
   ;;   "Make stipple to draw bar for FILL and LEFT padding pixels."
@@ -129,10 +131,11 @@
 ;; Prefer global font scaling instead of buffer content font scaling. Actually,
 ;; the non-global variant looks strange.
 (use-package face-remap
-  :bind (("C-x C-=" . global-text-scale-adjust)
-         ("C-x C-+" . global-text-scale-adjust)
-         ("C-x C--" . global-text-scale-adjust)
-         ("C-x C-0" . global-text-scale-adjust)))
+  :bind
+  (("C-x C-=" . global-text-scale-adjust)
+   ("C-x C-+" . global-text-scale-adjust)
+   ("C-x C--" . global-text-scale-adjust)
+   ("C-x C-0" . global-text-scale-adjust)))
 
 ;; Highlight Markdown-style `inline code blocks` and
 ;; [links](https://example.com/) (or <https://example.com/>) in comments.
@@ -184,7 +187,8 @@
      'append)))
 
 (use-package custom
-  :bind (("C-c t t". toggle-theme))
+  :bind
+  (("C-c t t". toggle-theme))
   :config
   ;; Some modes like `svg-tag-mode` uses color from theme, reset them.
   (advice-add 'toggle-theme :after 'font-lock-flush))
@@ -218,8 +222,10 @@
   ;; don't really need autoloads for this, I just need to declare it, this could
   ;; be done via `:functions`.
   ;; :demand t
-  ;; :commands (alynx-mode-line-mode)
-  :functions (alynx-mode-line-mode)
+  ;; :commands
+  ;; (alynx-mode-line-mode)
+  :functions
+  (alynx-mode-line-mode)
   :custom
   (alynx-mode-line-mode-indent-offset-alist alynx/mode-indent-offsets)
   :config
@@ -235,16 +241,18 @@
 
 (use-package olivetti
   :ensure t
-  :bind (("C-c t o" . olivetti-mode)))
+  :bind
+  (("C-c t o" . olivetti-mode)))
 
 ;; FIXME: High CPU usage on scrolling.
 (use-package highlight-indent-guides
   :ensure t
   ;; I only use this in `prog-mode`.
-  :hook ((prog-mode . highlight-indent-guides-mode)
-         (nxml-mode . highlight-indent-guides-mode)
-         ;; `yaml-mode` should be `prog-mode`, anyway.
-         (yaml-ts-mode . highlight-indent-guides-mode))
+  :hook
+  ((prog-mode . highlight-indent-guides-mode)
+   (nxml-mode . highlight-indent-guides-mode)
+   ;; `yaml-mode` should be `prog-mode`, anyway.
+   (yaml-ts-mode . highlight-indent-guides-mode))
   :custom
   ;; Highlight indent guides could generate font faces via background
   ;; automatically, but it's too dark. I have color in themes so disable it.
@@ -266,10 +274,11 @@
 ;;   :ensure t
 ;;   :disabled t
 ;;   ;; I only use this in `prog-mode`.
-;;   :hook ((prog-mode . indent-bars-mode)
-;;          (nxml-mode . indent-bars-mode)
-;;          ;; `yaml-mode` should be `prog-mode`, anyway.
-;;          (yaml-ts-mode . indent-bars-mode))
+;;   :hook
+;;   ((prog-mode . indent-bars-mode)
+;;    (nxml-mode . indent-bars-mode)
+;;    ;; `yaml-mode` should be `prog-mode`, anyway.
+;;    (yaml-ts-mode . indent-bars-mode))
 ;;   :custom
 ;;   (indent-bars-pattern ".")
 ;;   ;; (indent-bars-color 'shadow)
@@ -285,9 +294,10 @@
 ;; `svg-tag-mode` could also achieve this, it looks fancy, but has some bugs.
 (use-package hl-todo
   :ensure t
-  :hook ((prog-mode . hl-todo-mode)
-         (nxml-mode . hl-todo-mode)
-         (yaml-ts-mode . hl-todo-mode)))
+  :hook
+  ((prog-mode . hl-todo-mode)
+   (nxml-mode . hl-todo-mode)
+   (yaml-ts-mode . hl-todo-mode)))
 
 ;; `diff-hl` supports more VCS than `git-gutter` and `git-gutter-fringe`.
 (use-package diff-hl
@@ -355,10 +365,12 @@
   ;; work when we call functions from packages in `:config` directly.
   ;;
   ;; See <https://github.com/jwiegley/use-package/issues/1032#issuecomment-1397951772>
-  ;; :functions (rainbow-x-color-luminance)
-  :hook ((prog-mode . rainbow-mode)
-         (nxml-mode . rainbow-mode)
-         (yaml-ts-mode . rainbow-mode))
+  ;; :functions
+  ;; (rainbow-x-color-luminance)
+  :hook
+  ((prog-mode . rainbow-mode)
+   (nxml-mode . rainbow-mode)
+   (yaml-ts-mode . rainbow-mode))
   :config
   ;; FIXME: To make Flycheck happy, before we fix `:functions`.
   (declare-function rainbow-x-color-luminance "rainbow-mode" (color))
@@ -380,16 +392,18 @@
 ;; (use-package rainbow-delimiters
 ;;   :ensure t
 ;;   :disabled t
-;;   :hook ((prog-mode . rainbow-delimiters-mode)))
+;;   :hook
+;;   ((prog-mode . rainbow-delimiters-mode)))
 
 ;; I use this to control popup window position and behavior.
 (use-package popper
   :ensure t
   ;; Prevent lazy loading so it can manage popup since Emacs starts.
   :demand t
-  :bind (("C-'" . popper-toggle)
-         ("M-'" . popper-cycle)
-         ("C-M-'" . popper-toggle-type))
+  :bind
+  (("C-'" . popper-toggle)
+   ("M-'" . popper-cycle)
+   ("C-M-'" . popper-toggle-type))
   :config
   (popper-mode 1)
   (popper-echo-mode 1)
@@ -416,7 +430,8 @@
 ;; A sticky header, can stick function headers of different languages.
 (use-package topsy
   :ensure t
-  :hook ((prog-mode . topsy-mode)))
+  :hook
+  ((prog-mode . topsy-mode)))
 
 (use-package keycast
   :ensure t
@@ -437,7 +452,8 @@
 ;; (use-package svg-tag-mode
 ;;   :ensure t
 ;;   :disabled t
-;;   :functions (global-svg-tag-mode svg-tag-mode)
+;;   :functions
+;;   (global-svg-tag-mode svg-tag-mode)
 ;;   ;; A workaround to delay style calculating.
 ;;   ;; :init
 ;;   ;; (defun first-graphical-frame-hook-function ()

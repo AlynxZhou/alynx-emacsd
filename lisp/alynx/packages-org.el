@@ -9,11 +9,13 @@
 
 (use-package org
   :ensure t
-  :bind (("C-c a" . org-agenda)
-         ("C-c c" . org-capture)
-         ("C-c l" . org-store-link))
+  :bind
+  (("C-c a" . org-agenda)
+   ("C-c c" . org-capture)
+   ("C-c l" . org-store-link))
   ;; `org-hide` does not refresh its color automatically on theme toggling.
-  :hook ((enable-theme-functions . alynx/sync-org-hide-face))
+  :hook
+  ((enable-theme-functions . alynx/sync-org-hide-face))
   :config
   (make-directory org-directory t)
   (defun alynx/sync-org-hide-face (&rest _)
@@ -55,12 +57,14 @@
 
 (use-package org-bullets
   :ensure t
-  :hook ((org-mode . org-bullets-mode)))
+  :hook
+  ((org-mode . org-bullets-mode)))
 
 ;; Works with `org-hide-emphasis`.
 (use-package org-appear
   :ensure t
-  :hook ((org-mode . org-appear-mode))
+  :hook
+  ((org-mode . org-appear-mode))
   :custom
   (org-appear-delay 0.5))
 

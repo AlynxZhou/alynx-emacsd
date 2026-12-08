@@ -8,10 +8,11 @@
 (require 'alynx/utils)
 
 (use-package files
-  :bind (("C-x M-f" . find-sibling-file)
-         ("C-c C-f" . find-file-other-window)
-         ("C-c r" . revert-buffer)
-         ("<f5>" . revert-buffer))
+  :bind
+  (("C-x M-f" . find-sibling-file)
+   ("C-c C-f" . find-file-other-window)
+   ("C-c r" . revert-buffer)
+   ("<f5>" . revert-buffer))
   :custom
   (find-file-visit-truename t)
   (find-file-suppress-same-file-warnings nil)
@@ -87,17 +88,20 @@
 ;; if you focus out and focus in it, you'll see `OI` inserted into buffer,
 ;; because they are `\e[O` and `\e[I`.
 ;; (use-package indent
-;;   :bind (("M-[" . indent-rigidly-left-to-tab-stop)
-;;          ("M-[" . indent-rigidly-left-to-tab-stop)))
+;;   :bind
+;;   (("M-[" . indent-rigidly-left-to-tab-stop)
+;;    ("M-[" . indent-rigidly-left-to-tab-stop)))
 
 ;; I use this in Atom.
 (use-package newcomment
-  :bind (("C-;" . comment-dwim)))
+  :bind
+  (("C-;" . comment-dwim)))
 
 ;; Better keybindings for replace, because `isearch-backward` is hardly used.
 (use-package replace
-  :bind (("C-r" . query-replace)
-         ("C-M-r" . query-replace-regexp))
+  :bind
+  (("C-r" . query-replace)
+   ("C-M-r" . query-replace-regexp))
   :custom
   ;; No, don't do case insensitive replace.
   (case-fold-search nil))
@@ -114,8 +118,9 @@
 ;; Atom-like move regine / current line up and down.
 (use-package move-text
   :ensure t
-  :bind (("M-p" . move-text-up)
-         ("M-n" . move-text-down)))
+  :bind
+  (("M-p" . move-text-up)
+   ("M-n" . move-text-down)))
 
 ;; If there is no region, behave like current line is current region like Atom.
 ;;
@@ -124,22 +129,25 @@
   :ensure t
   :demand t
   ;; See <https://github.com/purcell/whole-line-or-region/commit/ba193b2034388bbc384cb04093150fca56f7e262>.
-  :bind (:map whole-line-or-region-local-mode-map
-              ([remap indent-rigidly-left-to-tab-stop] . whole-line-or-region-indent-rigidly-left-to-tab-stop)
-              ([remap indent-rigidly-right-to-tab-stop] . whole-line-or-region-indent-rigidly-right-to-tab-stop))
+  :bind
+  (:map whole-line-or-region-local-mode-map
+        ([remap indent-rigidly-left-to-tab-stop] . whole-line-or-region-indent-rigidly-left-to-tab-stop)
+        ([remap indent-rigidly-right-to-tab-stop] . whole-line-or-region-indent-rigidly-right-to-tab-stop))
   :config
   (whole-line-or-region-global-mode 1))
 
 ;; (use-package expand-region
 ;;   :ensure t
-;;   :bind (("C-=" . er/expand-region)
-;;          ("M-r" . er/expand-region)))
+;;   :bind
+;;   (("C-=" . er/expand-region)
+;;    ("M-r" . er/expand-region)))
 
 ;; Modern alternative to `expand-region`, supports tree-sitter.
 (use-package expreg
   :ensure t
-  :bind (("C-=" . expreg-expand)
-         ("C--" . expreg-contract)))
+  :bind
+  (("C-=" . expreg-expand)
+   ("C--" . expreg-contract)))
 
 ;; Redo like most editors.
 (use-package undo-tree

@@ -9,11 +9,12 @@
 
 (use-package flycheck
   :ensure t
-  :hook ((prog-mode . flycheck-mode)
-         ;; (nxml-mode . flycheck-mode)
-         (yaml-ts-mode . flycheck-mode)
-         (markdown-mode . flycheck-mode)
-         (org-mode . flycheck-mode))
+  :hook
+  ((prog-mode . flycheck-mode)
+   ;; (nxml-mode . flycheck-mode)
+   (yaml-ts-mode . flycheck-mode)
+   (markdown-mode . flycheck-mode)
+   (org-mode . flycheck-mode))
   :config
   ;; There is no hi-res version of `flycheck-fringe-bitmap-continuation`, on
   ;; normal screen the lower 8 bits are used.
@@ -69,13 +70,15 @@
 
 (use-package consult-flycheck
   :ensure t
-  :bind (("M-g f" . consult-flycheck)))
+  :bind
+  (("M-g f" . consult-flycheck)))
 
 ;; `lsp-bridge` has error popups and looks better than it.
 ;; (use-package flycheck-posframe
 ;;   :ensure t
 ;;   :disabled t
-;;   :hook ((flycheck-mode . flycheck-posframe-mode))
+;;   :hook
+;;   ((flycheck-mode . flycheck-posframe-mode))
 ;;   :config
 ;;   (flycheck-posframe-configure-pretty-defaults))
 

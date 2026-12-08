@@ -19,9 +19,10 @@
   ;;
   ;; Well, that's not a problem after using `lsp-bridge`. `lsp-bridge` has its
   ;; own completion style so it won't be affected by orderless.
-  ;; :hook ((minibuffer-setup . (lambda ()
-  ;;                              (setq-local completion-styles '(orderless basic)
-  ;;                                          completion-category-overrides '((file . ((styles . (partial-completion)))))))))
+  ;; :hook
+  ;; ((minibuffer-setup . (lambda ()
+  ;;                        (setq-local completion-styles '(orderless basic))
+  ;;                        (setq-local completion-category-overrides '((file . ((styles . (partial-completion)))))))))
   :custom
   (completion-styles '(orderless basic))
   (completion-category-overrides '((file . ((styles . (partial-completion))))))
@@ -32,8 +33,9 @@
   :ensure t
   ;; Prevent lazy-loading, otherwise it won't work.
   :demand t
-  :bind (:map minibuffer-local-map
-              ("M-A" . marginalia-cycle))
+  :bind
+  (:map minibuffer-local-map
+        ("M-A" . marginalia-cycle))
   :config
   (marginalia-mode 1))
 
@@ -54,61 +56,64 @@
 
 (use-package consult
   :ensure t
-  :bind (("C-s" . consult-line)
-         ("C-M-s" . consult-ripgrep)
-         ([remap switch-to-buffer] . consult-buffer)
-         ([remap switch-to-buffer-other-window] . consult-buffer-other-window)
-         ([remap switch-to-buffer-other-frame] . consult-buffer-other-frame)
-         ([remap project-switch-to-buffer] . consult-project-buffer)
-         ([remap recentf-open] . consult-recent-file)
-         ([remap yank-pop] . consult-yank-pop)
-         ([remap goto-line] . consult-goto-line)
-         ([remap repeat-complex-command] . consult-complex-command)
-         ([remap bookmark-jump] . consult-bookmark)
-         ([remap imenu] . consult-imenu)
-         ("M-g I" . consult-imenu-multi)
-         ;; `M-s` bindings (`search-map`).
-         ("M-s d" . consult-find)
-         ("M-s D" . consult-locate)
-         ("M-s g" . consult-grep)
-         ("M-s G" . consult-git-grep)
-         ("M-s r" . consult-ripgrep)
-         ("M-s l" . consult-line)
-         ("M-s L" . consult-line-multi)
-         ("M-s k" . consult-keep-lines)
-         ("M-s u" . consult-focus-lines)
-         ;; Isearch integration.
-         :map isearch-mode-map
-         ([remap isearch-edit-string] . consult-isearch-history)
-         ;; Needed by `consult-line` to detect isearch.
-         ("M-s l" . consult-line)
-         ;; Needed by `consult-line` to detect isearch.
-         ("M-s L" . consult-line-multi)
-         ;; Minibuffer history
-         :map minibuffer-local-map
-         ;; `M-s`.
-         ([remap next-matching-history-element] . consult-history)
-         ;; `M-r`.
-         ([remap previous-matching-history-element] . consult-history)
-         ;; ("M-g e" . consult-compile-error)
-         ;; Alternative: `consult-outline`.
-         ;; ("M-g o" . consult-org-heading)
-         ;; ("M-g m" . consult-mark)
-         ;; ("M-g k" . consult-global-mark)
-         ;; ;; `C-c` bindings (`mode-specific-map`)
-         ;; ("C-c h" . consult-history)
-         ;; ("C-c m" . consult-mode-command)
-         ;; ("C-c k" . consult-kmacro)
-         ;; ;; Custom M-# bindings for fast register access
-         ;; ("M-#" . consult-register-load)
-         ;; ("M-'" . consult-register-store)
-         ;; ("C-M-#" . consult-register)
-         )
+  :bind
+  (("C-s" . consult-line)
+   ("C-M-s" . consult-ripgrep)
+   ([remap switch-to-buffer] . consult-buffer)
+   ([remap switch-to-buffer-other-window] . consult-buffer-other-window)
+   ([remap switch-to-buffer-other-frame] . consult-buffer-other-frame)
+   ([remap project-switch-to-buffer] . consult-project-buffer)
+   ([remap recentf-open] . consult-recent-file)
+   ([remap yank-pop] . consult-yank-pop)
+   ([remap goto-line] . consult-goto-line)
+   ([remap repeat-complex-command] . consult-complex-command)
+   ([remap bookmark-jump] . consult-bookmark)
+   ([remap imenu] . consult-imenu)
+   ("M-g I" . consult-imenu-multi)
+   ;; `M-s` bindings (`search-map`).
+   ("M-s d" . consult-find)
+   ("M-s D" . consult-locate)
+   ("M-s g" . consult-grep)
+   ("M-s G" . consult-git-grep)
+   ("M-s r" . consult-ripgrep)
+   ("M-s l" . consult-line)
+   ("M-s L" . consult-line-multi)
+   ("M-s k" . consult-keep-lines)
+   ("M-s u" . consult-focus-lines)
+   ;; Isearch integration.
+   :map isearch-mode-map
+   ([remap isearch-edit-string] . consult-isearch-history)
+   ;; Needed by `consult-line` to detect isearch.
+   ("M-s l" . consult-line)
+   ;; Needed by `consult-line` to detect isearch.
+   ("M-s L" . consult-line-multi)
+   ;; Minibuffer history
+   :map minibuffer-local-map
+   ;; `M-s`.
+   ([remap next-matching-history-element] . consult-history)
+   ;; `M-r`.
+   ([remap previous-matching-history-element] . consult-history)
+   ;; ("M-g e" . consult-compile-error)
+   ;; Alternative: `consult-outline`.
+   ;; ("M-g o" . consult-org-heading)
+   ;; ("M-g m" . consult-mark)
+   ;; ("M-g k" . consult-global-mark)
+   ;; ;; `C-c` bindings (`mode-specific-map`)
+   ;; ("C-c h" . consult-history)
+   ;; ("C-c m" . consult-mode-command)
+   ;; ("C-c k" . consult-kmacro)
+   ;; ;; Custom M-# bindings for fast register access
+   ;; ("M-#" . consult-register-load)
+   ;; ("M-'" . consult-register-store)
+   ;; ("C-M-#" . consult-register)
+   )
   ;; Enable automatic preview at point in the `*Completions*` buffer. This is
   ;; relevant when you use the default completion UI.
-  :hook ((completion-list-mode . consult-preview-at-point-mode))
+  :hook
+  ((completion-list-mode . consult-preview-at-point-mode))
   ;; Make Flycheck happy.
-  :functions (consult--customize-put)
+  :functions
+  (consult--customize-put)
   :config
   ;; Optionally tweak the register preview window. This adds thin lines, sorts
   ;; and hides the mode line of the window.

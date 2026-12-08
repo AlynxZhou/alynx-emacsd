@@ -52,9 +52,11 @@
   :ensure t
   :disabled t
   ;; I never use internal input method so bind this to `treemacs`.
-  :bind (("C-\\" . treemacs))
+  :bind
+  (("C-\\" . treemacs))
   ;; Disable line number for `treemacs` window.
-  :hook ((treemacs-mode . (lambda () (display-line-numbers-mode -1))))
+  :hook
+  ((treemacs-mode . (lambda () (display-line-numbers-mode -1))))
   :custom
   ;; Default `treemacs` window is too wide.
   (treemacs-width 20)
@@ -103,23 +105,25 @@
   :ensure t
   :disabled t
   :commands lsp
-  :hook ((c-mode . lsp-deferred)
-         (c++-mode . lsp-deferred)
-         (c-or-c++-mode . lsp-deferred)
-         (css-mode . lsp-deferred)
-         (cuda-mode . lsp-deferred)
-         (objc-mode . lsp-deferred)
-         (html-mode . lsp-deferred)
-         (java-mode . lsp-deferred)
-         (js-mode . lsp-deferred)
-         (js2-mode . lsp-deferred)
-         (python-mode . lsp-deferred)
-         ;; Don't enable lsp for `web-mode`, lsp cannot understand nunjucks.
-         ;; (web-mode . lsp-deferred)
-         (lsp-mode . lsp-enable-which-key-integration))
-  :bind (:map lsp-mode-map
-              ("M-." . lsp-find-definition)
-              ("M-," . lsp-find-references))
+  :hook
+  ((c-mode . lsp-deferred)
+   (c++-mode . lsp-deferred)
+   (c-or-c++-mode . lsp-deferred)
+   (css-mode . lsp-deferred)
+   (cuda-mode . lsp-deferred)
+   (objc-mode . lsp-deferred)
+   (html-mode . lsp-deferred)
+   (java-mode . lsp-deferred)
+   (js-mode . lsp-deferred)
+   (js2-mode . lsp-deferred)
+   (python-mode . lsp-deferred)
+   ;; Don't enable lsp for `web-mode`, lsp cannot understand nunjucks.
+   ;; (web-mode . lsp-deferred)
+   (lsp-mode . lsp-enable-which-key-integration))
+  :bind
+  (:map lsp-mode-map
+        ("M-." . lsp-find-definition)
+        ("M-," . lsp-find-references))
   :custom
   ;; Move lsp files into local dir.
   (lsp-server-install-dir (locate-user-emacs-file ".local/lsp/"))

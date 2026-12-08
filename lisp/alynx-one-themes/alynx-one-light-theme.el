@@ -39,7 +39,8 @@
             :orange-2 "#CB7701"
             :gray "#E5E5E6"
             :silver "#EAEAEB"
-            :black "#424243")
+            :black "#424243"
+            :white "#FAFAFA")
   "Light variant colors of Alynx One themes.")
 
 (deftheme alynx-one-light

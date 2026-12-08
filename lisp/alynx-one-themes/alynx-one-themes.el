@@ -52,7 +52,8 @@
         (orange-2 (plist-get colors :orange-2))
         (gray (plist-get colors :gray))
         (silver (plist-get colors :silver))
-        (black (plist-get colors :black)))
+        (black (plist-get colors :black))
+        (white (plist-get colors :white)))
 
     (custom-theme-set-faces
      theme
@@ -228,6 +229,25 @@
      `(dired-directory ((t (:inherit (link)))))
      `(dired-flagged ((t (:foreground ,change))))
      `(dired-symlink ((t (:foreground ,cyan))))
+
+     ;; `ansi-color`.
+     ;; Also inherited by `ghostel`.
+     `(ansi-color-black ((t (:foreground ,black :background ,black))))
+     `(ansi-color-red ((t (:foreground ,red-1 :background ,red-1))))
+     `(ansi-color-green ((t (:foreground ,green :background ,green))))
+     `(ansi-color-yellow ((t (:foreground ,orange-2 :background ,orange-2))))
+     `(ansi-color-blue ((t (:foreground ,blue :background ,blue))))
+     `(ansi-color-magenta ((t (:foreground ,purple :background ,purple))))
+     `(ansi-color-cyan ((t (:foreground ,cyan :background ,cyan))))
+     `(ansi-color-white ((t (:foreground ,silver :background ,silver))))
+     `(ansi-color-bright-black ((t (:foreground ,mono-3 :background ,mono-3))))
+     `(ansi-color-bright-red ((t (:foreground ,red-1 :background ,red-1))))
+     `(ansi-color-bright-green ((t (:foreground ,green :background ,green))))
+     `(ansi-color-bright-yellow ((t (:foreground ,orange-2 :background ,orange-2))))
+     `(ansi-color-bright-blue ((t (:foreground ,blue :background ,blue))))
+     `(ansi-color-bright-magenta ((t (:foreground ,purple :background ,purple))))
+     `(ansi-color-bright-cyan ((t (:foreground ,cyan :background ,cyan))))
+     `(ansi-color-bright-white ((t (:foreground ,white :background ,white))))
 
      ;; Eshell.
      `(eshell-ls-archive ((t (:foreground ,purple :weight bold))))

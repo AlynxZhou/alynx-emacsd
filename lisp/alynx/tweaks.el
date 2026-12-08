@@ -32,6 +32,21 @@
                                       "sleep 0.5; "
                                       "done")))))
 
+(defun alynx/focus-frame-macos (&optional frame)
+  "Focus FRAME on macOS."
+  (let ((target-frame (or frame (selected-frame))))
+    (when (and (alynx/macosp)
+               (display-graphic-p target-frame))
+      (select-frame-set-input-focus target-frame)
+      (when (fboundp 'do-applescript)
+        (do-applescript "tell application \"Emacs\" to activate")))))
+;; Focus on creating new frame.
+(add-hook 'after-make-frame-functions 'alynx/focus-frame-macos)
+;; Focus on opening file in existing frame.
+(add-hook 'server-switch-hook 'alynx/focus-frame-macos)
+;; Focus on new Emacs instance.
+(add-hook 'window-setup-hook 'alynx/focus-frame-macos)
+
 (if (alynx/macosp)
     (add-to-list 'load-path "/opt/homebrew/share/emacs/site-lisp/")
   (add-to-list 'load-path "/usr/share/emacs/site-lisp/"))

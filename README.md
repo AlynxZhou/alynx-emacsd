@@ -164,6 +164,24 @@ export PATH="/Applications/Emacs.app/Contents/MacOS:/Applications/Emacs.app/Cont
 
 Native compilation may fail on macOS with `ld: library not found for emutls_w`, that is because the default `gcc` binary on macOS is Clang which is different from GCC for some behavior and libraries. The easiest way to fix that is run Emacs in shell with `CC="gcc-15"` environment variable to let it find the real GCC, you don't need to do this every time because native compilation only happens when the compiled cache is outdated or cleared.
 
+### macOS Shortcuts
+
+You could create a shortcut on macOS with Shortcuts.app so you could call `emacsclient` everywhere with a keybinding, to achieve this, you need such a script because Shortcuts.app won't inherit your shell environment variables:
+
+```bash
+#!/bin/bash
+
+# Make sure it can find Emacs binary and socket when calling from Shortcuts.
+export PATH="${HOME}/bin:${PATH}"
+export TMPDIR="$(getconf DARWIN_USER_TEMP_DIR)"
+
+# Supress outputs and results otherwise Shortcuts.app will send notification.
+/Applications/Emacs.app/Contents/MacOS/bin/emacsclient \
+	--create-frame \
+	--alternate-editor= \
+	--eval '(do-applescript "tell application \"Emacs\" to activate")' >/dev/null 2>&1 || true
+```
+
 # Coding Style
 
 - If a function / variable is not used for direct calling (`M-x`), add a `alynx/` prefix for it.

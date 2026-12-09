@@ -25,12 +25,34 @@
 (advice-add 'restart-emacs :before
             (lambda (&rest _)
               (when (and (daemonp) (display-graphic-p))
-                (call-process "nohup" nil 0 nil "sh" "-c"
-                              (concat "sleep 1; "
-                                      "for i in $(seq 1 30); do "
-                                      "emacsclient --create-frame --no-wait && break; "
-                                      "sleep 0.5; "
-                                      "done")))))
+                (let* ((socket (expand-file-name server-name server-socket-dir))
+                       ;; On Linux, display is required.
+                       (display (frame-parameter nil 'display))
+                       (base-command "emacsclient --create-frame --no-wait")
+                       (full-command (if display
+                                         (format "%s --display=%s"
+                                                 base-command
+                                                 (shell-quote-argument display))
+                                       base-command)))
+                  (call-process "nohup" nil 0 nil "bash" "-c"
+                                (format "
+# Only for debug.
+# exec >/tmp/emacs-restart-log.txt 2>&1
+# set -x
+# Wait for old daemon to stop.
+for i in {1..30}; do
+	[[ ! -S %s ]] && break
+	sleep 0.1
+done
+# Wait for new daemon to start.
+for i in {1..30}; do
+	[[ -S %s ]] && %s && break
+	sleep 0.5
+done
+"
+                                        (shell-quote-argument socket)
+                                        (shell-quote-argument socket)
+                                        full-command))))))
 
 (defun alynx/focus-frame-macos (&optional frame)
   "Focus FRAME on macOS."

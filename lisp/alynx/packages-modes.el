@@ -184,6 +184,8 @@
   :custom
   (markdown-command "marked")
   (markdown-gfm-use-electric-backquote nil)
+  ;; I don't like the default 4-spaces indentation.
+  (markdown-indent-function 'indent-relative)
   (markdown-indent-on-enter nil))
 
 (use-package web-mode

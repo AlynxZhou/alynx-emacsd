@@ -67,15 +67,14 @@
     (set-fontset-font t charset
                       (font-spec :family "Monaco")
                       nil 'prepend))
-  ;; Fix Monaco box-drawing characters and block elements (`▀▄█░▒▓` ) on macOS.
-  (when (alynx/macosp)
-    (set-fontset-font t '(#x2500 . #x257F)
-                      (font-spec :family "Menlo"))
-    (set-fontset-font t '(#x2580 . #x259F)
-                      (font-spec :family "Menlo"))))
+  ;; Fix Monaco box-drawing characters and block elements (`▀▄█░▒▓` ).
+  (set-fontset-font t '(#x2500 . #x257F)
+                    (font-spec :family "Menlo"))
+  (set-fontset-font t '(#x2580 . #x259F)
+                    (font-spec :family "Menlo")))
 
-;; Follow fontset choices for symbols instead of preferring the default font.
-;; This is required by the macOS Monaco workaround.
+;; Follow fontset choices for symbols instead of preferring the default font,
+;; which is required by the Monaco workaround.
 (setq use-default-font-for-symbols nil)
 
 ;; HACK: Set fallback fonts directly does not work for `emacsclient`. When

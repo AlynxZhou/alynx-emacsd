@@ -385,7 +385,7 @@ order provided)."
                  (state (vc-state buffer-file-name
                                   (vc-backend buffer-file-name)))
                  (glyph :vc-good)
-                 (face 'alynx-mode-line-face-status-success))
+                 (face nil))
             (cond
              ((memq state '(edited added))
               (setq glyph :vc-added)
@@ -401,12 +401,12 @@ order provided)."
               (setq face 'alynx-mode-line-face-status-error))
              (t
               (setq glyph :vc-good)
-              (setq face 'alynx-mode-line-face-status-success)))
-            (propertize
-             (if (eq glyph :vc-good)
-                 branch
-               (concat branch " " (alynx-mode-line--get-glyph glyph)))
-             'face face)))))
+              (setq face nil)))
+            (if face
+                (propertize
+                 (concat branch " " (alynx-mode-line--get-glyph glyph))
+                 'face face)
+              branch)))))
 
 (defun alynx-mode-line--segment-vc ()
   "Display version control information."

@@ -33,17 +33,14 @@
 ;; Set colors before window showing up to avoid white screen flash, those values
 ;; match One Dark theme. Should keep this updated with current theme.
 ;;
-;; Should only be used if `(display-graphic-p)` is `t`, but I am not sure why it
-;; does not work with that. Anyway, currently it works fine on both GUI and TUI.
+;; Use `initial-window-system` instead of `(display-graphic-p)` because the GUI
+;; frame has not been created yet during `early-init.el`. `initial-window-system`
+;; is non-nil only for GUI startup (and `nil` for both TUI `-nw` and `--daemon`),
+;; so TUI frames keep their terminal background and daemon frames keep daemon's
+;; theme.
 ;;
 ;; See <https://github.com/radian-software/radian/blob/develop/emacs/early-init.el#L16-L23>.
-;;
-;; It seems that `display-graphic-p` has some bugs.
-;;
-;; Should not be used with daemon, because there is no frame while daemon is
-;; launching, and setting dark variant color here will mess new frames up if
-;; light theme is toggled for daemon.
-(unless (daemonp)
+(when initial-window-system
   (set-face-attribute 'default nil
                       :family "Monaco"
                       :height 140

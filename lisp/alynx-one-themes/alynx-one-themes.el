@@ -60,6 +60,18 @@
 
      ;; Well, actually Atom has UI and syntax colors. But in Emacs we don't have
      ;; so much UI. So mostly we use `syntax-bg`.
+     ;;
+     ;; To achieve transparent background in TUI, use `"unspecified-bg"` as
+     ;; background for `default` face like this. You may also tweak `hl-line`
+     ;; background to keep consistent.
+     ;;
+     ;; `(default ((((type tty)) (:foreground ,fg :background "unspecified-bg"))
+     ;;            (t (:foreground ,fg :background ,bg))))
+     ;; `(hl-line ((((type tty)) (:background unspecified :extend t))
+     ;;            (t (:background ,bg-hl :extend t))))
+     ;;
+     ;; However, this hurts readability of some colors, so it is recommended to
+     ;; tweak your terminal's cell opacity instead.
      `(default ((t (:foreground ,fg :background ,bg))))
      `(success ((t (:foreground ,success))))
      `(warning ((t (:foreground ,warning))))
@@ -68,7 +80,7 @@
      `(link-visited ((t (:foreground ,blue :underline t :weight normal))))
      `(cursor ((t (:background ,accent))))
      ;; `gutter` is good for it.
-     `(fringe ((t (:foreground ,gutter :background ,bg))))
+     `(fringe ((t (:foreground ,gutter :background unspecified))))
      ;; Don't set `:distant-foreground` for `region`, it adds this to indent
      ;; guides and fill column indicator, cover this for fill column indicator
      ;; works, but not for indent guides. It's just hard to know when Emacs
@@ -319,12 +331,12 @@
      `(rpm-spec-section-face ((t (:foreground ,orange-2))))
 
      ;; `linum`.
-     `(linum ((t (:foreground ,gutter :background ,bg))))
+     `(linum ((t (:foreground ,gutter :background unspecified))))
      ;; `hlinum`.
-     `(linum-highlight-face ((t (:foreground ,fg :background ,bg))))
+     `(linum-highlight-face ((t (:foreground ,fg :background unspecified))))
      ;; Native line numbers (version >=26).
-     `(line-number ((t (:foreground ,gutter :background ,bg))))
-     `(line-number-current-line ((t (:foreground ,fg :background ,bg))))
+     `(line-number ((t (:foreground ,gutter :background unspecified))))
+     `(line-number-current-line ((t (:foreground ,fg :background unspecified))))
 
      ;; Fill column indicator.
      ;; Inherit shadow, so no background is set, and then use better color, and
@@ -395,7 +407,9 @@
 
      ;; tab-bar-mode
      `(tab-bar-tab-inactive ((t (:background ,level-3-color :foreground ,ui-fg))))
-     `(tab-bar-tab          ((t (:background ,bg :foreground ,purple))))
+     ;; Inherit `default` instead of `:background unspecified`, otherwise
+     ;; `tab-bar`'s background will show through.
+     `(tab-bar-tab          ((t (:inherit (default) :foreground ,purple))))
      `(tab-bar              ((t (:background ,level-3-color)))))))
 
 ;; Emacs assumes each theme has its own file, and will check whether theme file

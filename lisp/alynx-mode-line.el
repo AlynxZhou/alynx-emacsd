@@ -310,22 +310,25 @@ order provided)."
   (when alynx-mode-line-show-cursor-position
     (alynx-mode-line--concat-with-separator
      (format-mode-line "%l:%c")
-     " "
      ;; Cursor point is a little bit useless and takes too much room.
-     ;; (number-to-string (point))
-     ;; " "
+     ;; (format " %d" (point))
      ;; The correct way to limit `Bottom` to `Bot`, see `mode-line-position`.
-     (format-mode-line '(-3 "%p")))))
+     (format " %s" (format-mode-line '(-3 "%p")))
+     (when (use-region-p)
+       (let* ((beg (region-beginning))
+              (end (region-end))
+              (lines (count-lines beg end))
+              (chars (- end beg)))
+         (format " %dL %dC" lines chars))))))
 
 (defun alynx-mode-line--segment-word-count ()
   "Display the number of words in the current buffer or region in text mode."
   (when (and alynx-mode-line-show-word-count
              (derived-mode-p 'text-mode))
     (alynx-mode-line--concat-with-separator
-     (number-to-string (if (region-active-p)
-                           (count-words (region-beginning) (region-end))
-                         (count-words (buffer-end -1) (buffer-end 1))))
-     " W")))
+     (format "%dW" (if (use-region-p)
+                       (count-words (region-beginning) (region-end))
+                     (count-words (buffer-end -1) (buffer-end 1)))))))
 
 (defun alynx-mode-line--segment-indentation-style ()
   "Display the indentation style of the current buffer."
@@ -337,11 +340,10 @@ order provided)."
                         (cdr (assq major-mode
                                    alynx-mode-line-mode-indent-offset-alist)))))
       (alynx-mode-line--concat-with-separator
-       (if indent-tabs-mode "TAB" "SPC")
-       " "
-       (if (null mode-offset) "?" (number-to-string mode-offset))
-       " "
-       (number-to-string tab-width)))))
+       (format "%s %s %d"
+               (if indent-tabs-mode "TAB" "SPC")
+               (if (null mode-offset) "?" (number-to-string mode-offset))
+               tab-width)))))
 
 (defun alynx-mode-line--segment-eol-type ()
   "Display the EOL type for the coding system of the current buffer."
@@ -451,13 +453,13 @@ Counts will be returned in an alist as the `cdr' of the following keys:
            (let-alist (alynx-mode-line--checker-flycheck-count)
              (cond
               ((> .error-count 0)
-               (propertize (concat "E " (number-to-string .all-count))
+               (propertize (format "E %d" .all-count)
                            'face 'alynx-mode-line-face-status-error))
               ((> .warning-count 0)
-               (propertize (concat "W " (number-to-string .all-count))
+               (propertize (format "W %d" .all-count)
                            'face 'alynx-mode-line-face-status-warning))
               ((> .info-count 0)
-               (propertize (concat "I " (number-to-string .all-count))
+               (propertize (format "I %d" .all-count)
                            'face 'alynx-mode-line-face-status-info))
               ((zerop .all-count) nil))))
           ;; ('running "Checking")
@@ -520,13 +522,13 @@ Counts will be returned in an alist as the cdr of the following keys:
              ;;                  (flymake-reporting-backends))
              ;;  "Checking")
              ((> .error-count 0)
-              (propertize (concat "E " (number-to-string .all-count))
+              (propertize (format "E %d" .all-count)
                           'face 'alynx-mode-line-face-status-error))
              ((> .warning-count 0)
-              (propertize (concat "W " (number-to-string .all-count))
+              (propertize (format "W %d" .all-count)
                           'face 'alynx-mode-line-face-status-warning))
              ((> .info-count 0)
-              (propertize (concat "I " (number-to-string .all-count))
+              (propertize (format "I %d" .all-count)
                           'face 'alynx-mode-line-face-status-info)))))))
 
 (defun alynx-mode-line--segment-checker-flymake ()

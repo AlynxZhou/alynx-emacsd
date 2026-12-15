@@ -48,8 +48,8 @@
         (green (plist-get colors :green))
         (red-1 (plist-get colors :red-1))
         (red-2 (plist-get colors :red-2))
-        (orange-1 (plist-get colors :orange-1))
-        (orange-2 (plist-get colors :orange-2))
+        (orange (plist-get colors :orange))
+        (yellow (plist-get colors :yellow))
         (gray (plist-get colors :gray))
         (silver (plist-get colors :silver))
         (black (plist-get colors :black))
@@ -100,15 +100,15 @@
      `(font-lock-builtin-face ((t (:foreground ,cyan))))
      `(font-lock-comment-face ((t (:foreground ,mono-3 :slant italic))))
      `(font-lock-comment-delimiter-face ((t (:inherit (font-lock-comment-face)))))
-     `(font-lock-doc-face ((t (:inherit (font-lock-string-face)))))
      `(font-lock-function-name-face ((t (:foreground ,blue))))
      `(font-lock-keyword-face ((t (:foreground ,purple))))
      `(font-lock-preprocessor-face ((t (:foreground ,mono-2))))
      `(font-lock-string-face ((t (:foreground ,green))))
-     `(font-lock-type-face ((t (:foreground ,orange-2))))
+     `(font-lock-doc-face ((t (:inherit (font-lock-string-face)))))
+     `(font-lock-type-face ((t (:foreground ,yellow))))
      `(font-lock-constant-face ((t (:foreground ,cyan))))
      `(font-lock-variable-name-face ((t (:foreground ,red-1))))
-     `(font-lock-warning-face ((t (:foreground ,mono-3 :bold t))))
+     `(font-lock-warning-face ((t (:inherit (warning) :bold t))))
      `(font-lock-negation-char-face ((t (:foreground ,cyan :bold t))))
      ;; My custom faces to highlight elements in comments.
      `(font-lock-comment-link-face ((t (:inherit (font-lock-comment-face) :foreground ,cyan :underline t))))
@@ -180,12 +180,12 @@
      `(compilation-mode-line-fail ((t (:inherit (compilation-error) :weight bold))))
 
      ;; Isearch.
-     `(isearch ((t (:foreground ,bg :background ,orange-1))))
+     `(isearch ((t (:foreground ,bg :background ,orange))))
      `(isearch-fail ((t (:foreground ,error :background unspecified))))
-     `(lazy-highlight ((t (:foreground ,orange-1 :background ,bg-1 :underline ,orange-1))))
+     `(lazy-highlight ((t (:foreground ,orange :background ,bg-1 :underline ,orange))))
 
      ;; Replace.
-     `(match ((t (:foreground ,bg :background ,orange-2))))
+     `(match ((t (:foreground ,bg :background ,yellow))))
      `(query-replace ((t (:inherit (isearch)))))
 
      ;; Consult.
@@ -251,7 +251,7 @@
      `(ansi-color-black ((t (:foreground ,black :background ,black))))
      `(ansi-color-red ((t (:foreground ,red-1 :background ,red-1))))
      `(ansi-color-green ((t (:foreground ,green :background ,green))))
-     `(ansi-color-yellow ((t (:foreground ,orange-2 :background ,orange-2))))
+     `(ansi-color-yellow ((t (:foreground ,yellow :background ,yellow))))
      `(ansi-color-blue ((t (:foreground ,blue :background ,blue))))
      `(ansi-color-magenta ((t (:foreground ,purple :background ,purple))))
      `(ansi-color-cyan ((t (:foreground ,cyan :background ,cyan))))
@@ -259,7 +259,7 @@
      `(ansi-color-bright-black ((t (:foreground ,mono-3 :background ,mono-3))))
      `(ansi-color-bright-red ((t (:foreground ,red-1 :background ,red-1))))
      `(ansi-color-bright-green ((t (:foreground ,green :background ,green))))
-     `(ansi-color-bright-yellow ((t (:foreground ,orange-2 :background ,orange-2))))
+     `(ansi-color-bright-yellow ((t (:foreground ,yellow :background ,yellow))))
      `(ansi-color-bright-blue ((t (:foreground ,blue :background ,blue))))
      `(ansi-color-bright-magenta ((t (:foreground ,purple :background ,purple))))
      `(ansi-color-bright-cyan ((t (:foreground ,cyan :background ,cyan))))
@@ -267,12 +267,12 @@
 
      ;; Eshell.
      `(eshell-ls-archive ((t (:foreground ,purple :weight bold))))
-     `(eshell-ls-backup ((t (:foreground ,orange-2))))
+     `(eshell-ls-backup ((t (:foreground ,yellow))))
      `(eshell-ls-clutter ((t (:foreground ,red-2 :weight bold))))
      `(eshell-ls-directory ((t (:foreground ,blue :weight bold))))
      `(eshell-ls-executable ((t (:foreground ,green :weight bold))))
      `(eshell-ls-missing ((t (:foreground ,red-1 :weight bold))))
-     `(eshell-ls-product ((t (:foreground ,orange-2))))
+     `(eshell-ls-product ((t (:foreground ,yellow))))
      `(eshell-ls-special ((t (:foreground ,red-2 :weight bold))))
      `(eshell-ls-symlink ((t (:foreground ,cyan :weight bold))))
      `(eshell-ls-unreadable ((t (:foreground ,mono-1))))
@@ -285,24 +285,24 @@
      `(js2-function-call ((t (:inherit (font-lock-function-name-face)))))
      `(js2-function-param ((t (:foreground ,mono-1))))
      `(js2-jsdoc-tag ((t (:foreground ,purple))))
-     `(js2-jsdoc-type ((t (:foreground ,orange-2))))
+     `(js2-jsdoc-type ((t (:foreground ,yellow))))
      `(js2-jsdoc-value ((t (:foreground ,red-1))))
      `(js2-object-property ((t (:foreground ,red-1))))
 
      ;; `rainbow-delimiters`.
      `(rainbow-delimiters-depth-1-face ((t (:foreground ,blue))))
      `(rainbow-delimiters-depth-2-face ((t (:foreground ,green))))
-     `(rainbow-delimiters-depth-3-face ((t (:foreground ,orange-1))))
+     `(rainbow-delimiters-depth-3-face ((t (:foreground ,orange))))
      `(rainbow-delimiters-depth-4-face ((t (:foreground ,cyan))))
      `(rainbow-delimiters-depth-5-face ((t (:foreground ,purple))))
-     `(rainbow-delimiters-depth-6-face ((t (:foreground ,orange-2))))
+     `(rainbow-delimiters-depth-6-face ((t (:foreground ,yellow))))
      `(rainbow-delimiters-depth-7-face ((t (:foreground ,blue))))
      `(rainbow-delimiters-depth-8-face ((t (:foreground ,green))))
-     `(rainbow-delimiters-depth-9-face ((t (:foreground ,orange-1))))
+     `(rainbow-delimiters-depth-9-face ((t (:foreground ,orange))))
      `(rainbow-delimiters-depth-10-face ((t (:foreground ,cyan))))
      `(rainbow-delimiters-depth-11-face ((t (:foreground ,purple))))
-     `(rainbow-delimiters-depth-12-face ((t (:foreground ,orange-2))))
-     `(rainbow-delimiters-unmatched-face ((t (:foreground ,red-1 :weight bold))))
+     `(rainbow-delimiters-depth-12-face ((t (:foreground ,yellow))))
+     `(rainbow-delimiters-unmatched-face ((t (:foreground ,error :weight bold))))
 
      ;; `show-paren`.
      `(show-paren-match ((t (:inherit (success) :underline t))))
@@ -312,27 +312,27 @@
      `(web-mode-doctype-face ((t (:inherit (font-lock-comment-face)))))
      `(web-mode-error-face ((t (:inherit (error)))))
      `(web-mode-html-attr-equal-face ((t (:inherit (default)))))
-     `(web-mode-html-attr-name-face ((t (:foreground ,orange-1))))
+     `(web-mode-html-attr-name-face ((t (:foreground ,orange))))
      `(web-mode-html-tag-bracket-face ((t (:inherit (default)))))
      `(web-mode-html-tag-face ((t (:foreground ,red-1))))
-     `(web-mode-symbol-face ((t (:foreground ,orange-1))))
+     `(web-mode-symbol-face ((t (:foreground ,orange))))
 
      ;; `nxml`.
-     `(nxml-attribute-local-name ((t (:foreground ,orange-1))))
+     `(nxml-attribute-local-name ((t (:foreground ,orange))))
      `(nxml-element-local-name ((t (:foreground ,red-1))))
      `(nxml-markup-declaration-delimiter ((t (:inherit (font-lock-comment-face nxml-delimiter)))))
      `(nxml-processing-instruction-delimiter ((t (:inherit (nxml-markup-declaration-delimiter)))))
 
      ;; `rpm-spec-mode`.
-     `(rpm-spec-tag-face ((t (:foreground ,blue))))
-     `(rpm-spec-obsolete-tag-face ((t (:inherit (warning)))))
-     `(rpm-spec-macro-face ((t (:foreground ,orange-2))))
-     `(rpm-spec-var-face ((t (:foreground ,red-1))))
-     `(rpm-spec-doc-face ((t (:foreground ,purple))))
-     `(rpm-spec-dir-face ((t (:foreground ,cyan))))
-     `(rpm-spec-package-face ((t (:foreground ,red-2))))
-     `(rpm-spec-ghost-face ((t (:foreground ,red-2))))
-     `(rpm-spec-section-face ((t (:foreground ,orange-2))))
+     `(rpm-spec-tag-face ((t (:inherit (font-lock-type-face)))))
+     `(rpm-spec-obsolete-tag-face ((t (:inherit (font-lock-warning-face)))))
+     `(rpm-spec-macro-face ((t (:inherit (font-lock-function-name-face)))))
+     `(rpm-spec-section-face ((t (:inherit (font-lock-keyword-face)))))
+     `(rpm-spec-package-face ((t (:inherit (font-lock-constant-face)))))
+     `(rpm-spec-var-face ((t (:inherit (font-lock-variable-name-face)))))
+     `(rpm-spec-doc-face ((t (:inherit (font-lock-doc-face)))))
+     `(rpm-spec-dir-face ((t (:inherit (font-lock-builtin-face)))))
+     `(rpm-spec-ghost-face ((t (:inherit (font-lock-builtin-face)))))
 
      ;; `linum`.
      `(linum ((t (:foreground ,gutter :background unspecified))))
@@ -358,13 +358,13 @@
      `(reb-match-0 ((t (:background ,level-3-color))))
      `(reb-match-1 ((t (:background ,level-3-color :foreground ,purple :weight semi-bold))))
      `(reb-match-2 ((t (:background ,level-3-color :foreground ,green :weight semi-bold))))
-     `(reb-match-3 ((t (:background ,level-3-color :foreground ,orange-2 :weight semi-bold))))
+     `(reb-match-3 ((t (:background ,level-3-color :foreground ,yellow :weight semi-bold))))
 
      ;; Desktop entry.
      `(desktop-entry-deprecated-keyword-face ((t (:inherit (font-lock-warning-face)))))
      `(desktop-entry-group-header-face ((t (:inherit (font-lock-type-face)))))
      `(desktop-entry-locale-face ((t (:inherit (font-lock-string-face)))))
-     `(desktop-entry-unknown-keyword-face ((t (:inherit (font-lock-keyword-face) :underline (:color ,red-1)))))
+     `(desktop-entry-unknown-keyword-face ((t (:inherit (font-lock-keyword-face) :underline (:color ,error)))))
      `(desktop-entry-value-face ((t (:inherit (default)))))
 
      ;; `latex-mode`.
@@ -389,16 +389,16 @@
      `(org-sexp-date ((t (:foreground ,cyan))))
 
      ;; `calendar`.
-     `(diary ((t (:foreground ,orange-2))))
+     `(diary ((t (:foreground ,yellow))))
      `(holiday ((t (:foreground ,green))))
 
      ;; `ruler-mode`
      `(ruler-mode-default ((t (:background ,level-3-color :foreground ,ui-fg :box (:color ,border :line-width (-1 . -1))))))
      `(ruler-mode-column-number ((t (:inherit (ruler-mode-default)))))
-     `(ruler-mode-comment-column ((t (:inherit (ruler-mode-default):foreground ,red-1))))
+     `(ruler-mode-comment-column ((t (:inherit (ruler-mode-default) :foreground ,red-1))))
      ;; Because cursor is always in current column so accent is OK here.
      `(ruler-mode-current-column ((t (:inherit (ruler-mode-default) :foreground ,accent))))
-     `(ruler-mode-fill-column ((t (:inherit (ruler-mode-default) :foreground ,orange-1))))
+     `(ruler-mode-fill-column ((t (:inherit (ruler-mode-default) :foreground ,orange))))
      `(ruler-mode-fringes ((t (:inherit (ruler-mode-default) :foreground ,green))))
      `(ruler-mode-margins ((t (:inherit (ruler-mode-default)))))
      `(ruler-mode-goal-column ((t (:inherit (ruler-mode-default) :foreground ,cyan))))
@@ -406,7 +406,7 @@
 
      ;; `undo-tree`.
      `(undo-tree-visualizer-current-face ((t (:foreground ,red-1))))
-     `(undo-tree-visualizer-register-face ((t (:foreground ,orange-1))))
+     `(undo-tree-visualizer-register-face ((t (:foreground ,orange))))
      `(undo-tree-visualizer-unmodified-face ((t (:foreground ,cyan))))
 
      ;; tab-bar-mode

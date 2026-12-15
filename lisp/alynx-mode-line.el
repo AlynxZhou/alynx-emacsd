@@ -578,23 +578,17 @@ Checkers checked, in order: `flycheck', `flymake'."
     (unless (string-blank-p misc-info)
       (alynx-mode-line--concat-with-separator (string-trim misc-info)))))
 
-;; `eval-expression` uses `eldoc-message-function` to display function signatures
-;; on the mode line, because the minibuffer is occupied by user input, which is
-;; `eldoc-minibuffer-message` by default. However, `eldoc-minibuffer-message`
-;; permanently prepends `eldoc-mode-line-string` to the buffer-local
-;; `mode-line-format` of the window above the minibuffer and never removes it,
-;; which causes multiple previously visited buffers to display the global
-;; `eldoc-mode-line-string` at the same time.
+;; `eval-expression` uses `eldoc-minibuffer-message` to display function
+;; signatures on the mode line, because the minibuffer is occupied by user
+;; input. However, `eldoc-minibuffer-message` permanently prepends
+;; `eldoc-mode-line-string` to the buffer-local `mode-line-format` of the window
+;; above the minibuffer and never removes it, which causes multiple previously
+;; visited buffers to display the global `eldoc-mode-line-string` at the same
+;; time.
 ;;
-;; Instead of modifing `mode-line-format` or advising `eldoc-minibuffer-message`,
-;; we set `eldoc-message-function` to display the signature at the end of the
-;; minibuffer via `minibuffer-message`.
-;;
-;; Declare variables we use from Eldoc.
-(defvar eldoc-message-function)
-(defvar alynx-mode-line--original-eldoc-message-function nil
-  "Backup of the original `eldoc-message-function'.")
-(defun alynx-mode-line--eldoc-message (format-string &rest args)
+;; To prevent `eldoc-minibuffer-message` from modifying `mode-line-format`, we
+;; override it to display the signature via `minibuffer-message`.
+(defun alynx-mode-line--eldoc-minibuffer-message (format-string &rest args)
   "Display message specified by FORMAT-STRING and ARGS.
 
 In the minibuffer, display the message at the end of the minibuffer text via
@@ -700,10 +694,8 @@ The mode line should fit the `window-width' with space between."
   (add-hook 'after-save-hook #'alynx-mode-line--vc-update-segment)
   (advice-add 'vc-refresh-state :after #'alynx-mode-line--vc-update-segment)
 
-  ;; Save and override `eldoc-message-function`.
-  (setq alynx-mode-line--original-eldoc-message-function
-        (and (boundp 'eldoc-message-function) eldoc-message-function))
-  (setq eldoc-message-function #'alynx-mode-line--eldoc-message)
+  (advice-add 'eldoc-minibuffer-message :override
+              #'alynx-mode-line--eldoc-minibuffer-message)
 
   ;; Save previous value of `mode-line-format`, it's a buffer-local variable and
   ;; we only save global value here.
@@ -733,10 +725,8 @@ The mode line should fit the `window-width' with space between."
   (remove-hook 'after-save-hook #'alynx-mode-line--vc-update-segment)
   (advice-remove 'vc-refresh-state #'alynx-mode-line--vc-update-segment)
 
-  ;; Restore the original `eldoc-message-function`.
-  (when alynx-mode-line--original-eldoc-message-function
-    (setq eldoc-message-function
-          alynx-mode-line--original-eldoc-message-function))
+  (advice-remove 'eldoc-minibuffer-message
+                 #'alynx-mode-line--eldoc-minibuffer-message)
 
   ;; Restore the original value of `mode-line-format`, we still only handle
   ;; global value.

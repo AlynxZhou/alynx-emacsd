@@ -57,68 +57,68 @@
 // emacs variable       , or description          color value compiled to hex
 //---------------------   --------------------    ---------------------------
 
-.atom-one-light-accent   , .syntax-accent          { color: @syntax-accent; }
-.atom-one-light-fg       , .syntax-fg              { color: @syntax-fg;     } // same as @mono-1
-.atom-one-light-bg       , .syntax-bg              { color: @syntax-bg;     }
+.atom-one-light-accent        , .syntax-accent          { color: @syntax-accent; }
+.atom-one-light-fg            , .syntax-fg              { color: @syntax-fg;     } // same as @mono-1
+.atom-one-light-bg            , .syntax-bg              { color: @syntax-bg;     }
 
-/* Unknown origin */
-.atom-one-light-bg-1     , .unknown                { color: #E5E5E6;        }
-// Possible candidate from atom theme
-// .atom-one-light-bg-1  , .input-background-color { color: @input-background-color;   }
-
-/* @syntax-cursor-line is defined with `fade(@syntax-fg, 5%)`.  */
+/* @syntax-cursor-line is defined with `fade(@syntax-fg, 5%)`. */
 /* Which will be blended with the background color. */
 /* We can simulate opacity blending using the `mix` function from Less. */
-.atom-one-light-bg-hl    , .simulate-opacity-blend { color: mix(@syntax-fg, @syntax-bg, 5%); }
+.atom-one-light-bg-hl         , .simulate-opacity-blend { color: mix(@syntax-fg, @syntax-bg, 5%); }
+.atom-one-light-overlay-bg    , .overlay-background-color { color: @overlay-background-color; }
+.atom-one-light-selection     , .syntax-selection-color { color: @syntax-selection-color; }
+
+/* @syntax-result-marker-color is defined with `fade(@syntax-accent, 20%)`. */
+/* Which will be blended with the background color. */
+.atom-one-light-result-marker , .simulate-opacity-blend { color: mix(@syntax-accent, @syntax-bg, 20%); }
+
+/* This is the default foreground color of ui elements, and is used in the status-bar text. */
+.atom-one-light-ui-fg         , .ui-fg                  { color: @ui-fg;         }
+.atom-one-light-ui-subtle     , .text-color-subtle      { color: @text-color-subtle; }
+.atom-one-light-border        , .ui-border              { color: @ui-border;     }
 
 /* atom-one-light-gutter takes opacity into account for line-number */
 /* For `.line-number`, @syntax-gutter-text-color will be blended with the background color */
 /* We can simulate opacity blending using the `mix` function from Less. */
 /* `.line-number` is defined with `opacity: 0.6;`. */
-.atom-one-light-gutter   , .simulate-opacity-blend { color: mix(@syntax-gutter-text-color, @syntax-bg, 60%); }
+.atom-one-light-gutter        , .simulate-opacity-blend { color: mix(@syntax-gutter-text-color, @syntax-bg, 60%); }
 
-/*  @syntax-guide is defined with `fade(@syntax-fg, 20%)`. */
+/* @syntax-guide is defined with `fade(@syntax-fg, 20%)`. */
 /* Which will be blended with the background color. */
 /* We can simulate opacity blending using the `mix` function from Less. */
-.atom-one-light-guide    , .simulate-opacity-blend { color: mix(@syntax-fg, @syntax-bg, 20%); }
+.atom-one-light-guide         , .simulate-opacity-blend { color: mix(@syntax-fg, @syntax-bg, 20%); }
 
 // Git colors - For git diff info. i.e. in the gutter
-.atom-one-light-insert   , .syntax-color-added   { color: @syntax-color-added; }
-.atom-one-light-change   , .syntax-color-modified   { color: @syntax-color-modified; }
-.atom-one-light-delete   , .syntax-color-removed   { color: @syntax-color-removed; }
+.atom-one-light-insert        , .syntax-color-added     { color: @syntax-color-added; }
+.atom-one-light-change        , .syntax-color-modified  { color: @syntax-color-modified; }
+.atom-one-light-delete        , .syntax-color-removed   { color: @syntax-color-removed; }
 
 // State colors - info, success, warning, error
-.atom-one-light-info     , .text-color-info        { color: @text-color-info; }
-.atom-one-light-success  , .text-color-success     { color: @text-color-success; }
-.atom-one-light-warning  , .text-color-warning     { color: @text-color-warning; }
-.atom-one-light-error    , .text-color-error       { color: @text-color-error; }
+.atom-one-light-info          , .text-color-info        { color: @text-color-info; }
+.atom-one-light-success       , .text-color-success     { color: @text-color-success; }
+.atom-one-light-warning       , .text-color-warning     { color: @text-color-warning; }
+.atom-one-light-error         , .text-color-error       { color: @text-color-error; }
 
-.atom-one-light-mono-1   , .mono-1                 { color: @mono-1;        } // default text
-.atom-one-light-mono-2   , .mono-2                 { color: @mono-2;        }
-.atom-one-light-mono-3   , .mono-3                 { color: @mono-3;        }
-.atom-one-light-cyan     , .hue-1                  { color: @hue-1;         } // cyan
-.atom-one-light-blue     , .hue-2                  { color: @hue-2;         } // blue
-.atom-one-light-purple   , .hue-3                  { color: @hue-3;         } // purple
-.atom-one-light-green    , .hue-4                  { color: @hue-4;         } // green
-.atom-one-light-red-1    , .hue-5                  { color: @hue-5;         } // red 1
-.atom-one-light-red-2    , .hue-5-2                { color: @hue-5-2;       } // red 2
-.atom-one-light-orange-1 , .hue-6                  { color: @hue-6;         } // orange 1
-.atom-one-light-orange-2 , .hue-6-2                { color: @hue-6-2;       } // orange 2
-.atom-one-light-gray     , .syntax-selection-color { color: @syntax-selection-color; }
+.atom-one-light-mono          , .mono-2                 { color: @mono-2;        }
+.atom-one-light-cyan          , .hue-1                  { color: @hue-1;         } // cyan
+.atom-one-light-blue          , .hue-2                  { color: @hue-2;         } // blue
+.atom-one-light-purple        , .hue-3                  { color: @hue-3;         } // purple
+.atom-one-light-green         , .hue-4                  { color: @hue-4;         } // green
+.atom-one-light-red           , .hue-5                  { color: @hue-5;         } // red
+.atom-one-light-orange        , .hue-6                  { color: @hue-6;         } // orange 1
+.atom-one-light-yellow        , .hue-6-2                { color: @hue-6-2;       } // orange 2
 
-// Keep compability with some color use.
-// NOTE: Those colors should be reverse for One Dark.
-.atom-one-light-silver   , .level-3-color          { color: @level-3-color; }
-.atom-one-light-black    , .ui-fg                  { color: @ui-fg;         }
-
-// This is the default foreground color of ui elements, and is used in the status-bar text
-.atom-one-light-ui-fg    , .ui-fg                  { color: @ui-fg;         }
-
-// From one-light-ui: .status-bar {background-color: @level-3-color;}
-// Always darker than bg.
-.atom-one-light-level-3-color    , .level-3-color       { color: @level-3-color; }
-
-.atom-one-light-border   , .ui-border              { color: @ui-border;     }
+// ANSI terminal colors (not part of Atom One, derived from Atom One palette)
+.atom-one-light-black          , .mono-1                 { color: @mono-1; }
+.atom-one-light-white          , .text-color-subtle      { color: @text-color-subtle; }
+.atom-one-light-black-bright   , .mono-2                 { color: @mono-2; }
+.atom-one-light-red-bright     , .ansi-bright            { color: darken(@hue-5, 8%); }
+.atom-one-light-green-bright   , .ansi-bright            { color: darken(@hue-4, 8%); }
+.atom-one-light-yellow-bright  , .ansi-bright            { color: darken(@hue-6-2, 8%); }
+.atom-one-light-blue-bright    , .ansi-bright            { color: darken(@hue-2, 8%); }
+.atom-one-light-purple-bright  , .ansi-bright            { color: darken(@hue-3, 8%); }
+.atom-one-light-cyan-bright    , .ansi-bright            { color: darken(@hue-1, 8%); }
+.atom-one-light-white-bright   , .mono-3                 { color: @mono-3; }
 
 /*
 END OF MAPPING

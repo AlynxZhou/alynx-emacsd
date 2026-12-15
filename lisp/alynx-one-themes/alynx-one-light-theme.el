@@ -8,14 +8,15 @@
 (require 'alynx-one-themes)
 
 (defconst alynx-one--light-colors
-  '(:accent "#526EFF"
+  '(:accent "#526FFF"
             :fg "#383A42"
             :bg "#FAFAFA"
-            :bg-1 "#E5E5E6"
             :bg-hl "#F0F0F1"
+            :overlay-bg "#F2F2F2"
             :selection "#E5E5E6"
+            :result-marker "#D8DEFB"
             :ui-fg "#424243"
-            :level-3-color "#EAEAEB"
+            :ui-subtle "#8E8E90"
             :border "#DBDBDC"
             :gutter "#C2C2C3"
             :guide "#D3D3D5"
@@ -26,21 +27,24 @@
             :success "#2DB448"
             :warning "#D5880B"
             :error "#F42A2A"
-            :mono-1 "#383A42"
-            :mono-2 "#696C77"
-            :mono-3 "#A0A1A7"
+            :mono "#696C77"
             :cyan "#0184BC"
             :blue "#4078F2"
             :purple "#A626A4"
             :green "#50A14F"
-            :red-1 "#E45649"
-            :red-2 "#CA1243"
+            :red "#E45649"
             :orange "#B76B01"
             :yellow "#CB7701"
-            :gray "#E5E5E6"
-            :silver "#EAEAEB"
-            :black "#424243"
-            :white "#FAFAFA")
+            :black "#383A42"
+            :white "#8E8E90"
+            :black-bright "#696C77"
+            :red-bright "#DF3525"
+            :green-bright "#428642"
+            :yellow-bright "#A25F01"
+            :blue-bright "#1A5DEF"
+            :purple-bright "#851E83"
+            :cyan-bright "#016893"
+            :white-bright "#A0A1A7")
   "Light variant colors of Alynx One themes.")
 
 (deftheme alynx-one-light

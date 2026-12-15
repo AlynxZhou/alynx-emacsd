@@ -96,7 +96,7 @@
   (enable-recursive-minibuffers t)
   ;; Hide commands in `M-x` which do not work in the current mode. Vertico
   ;; commands are hidden in normal buffers.
-  (read-extended-command-predicate #'command-completion-default-include-p)
+  (read-extended-command-predicate 'command-completion-default-include-p)
   ;; Do not allow the cursor in the minibuffer prompt.
   (minibuffer-prompt-properties
    '(read-only t cursor-intangible t face minibuffer-prompt))
@@ -267,7 +267,7 @@
   (:map ghostel-semi-char-mode-map
         ("C-s"  . consult-line))
   :hook
-  ((ghostel-mode . (lambda () (setq show-trailing-whitespace nil))))
+  ((ghostel-mode . (lambda () (setq-local show-trailing-whitespace nil))))
   :config
   (add-to-list 'ghostel-eval-cmds
                '("magit-status-setup-buffer" magit-status-setup-buffer)))

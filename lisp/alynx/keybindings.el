@@ -63,6 +63,10 @@
 (define-key key-translation-map (kbd "C-h") (kbd "DEL"))
 (define-key key-translation-map (kbd "M-h") (kbd "M-DEL"))
 
+;; Historical reason, macOS treats `<insert>` as `<help>`.
+(when (alynx/macosp)
+  (define-key key-translation-map (kbd "<help>") (kbd "<insert>")))
+
 ;; `C-j` is used to insert evaluated value in `lisp-interaction-mode`, maybe I
 ;; should find another keybinding for this.
 (global-set-key (kbd "C-j") 'join-next-line)
@@ -87,6 +91,9 @@
 
 (global-set-key (kbd "C-c t a") 'toggle-transparent)
 (global-set-key (kbd "C-c t m") 'toggle-maximized)
+
+(add-to-list 'mode-line-misc-info
+             '(defining-kbd-macro (:propertize "K-Rec " face warning)))
 
 (provide 'alynx/keybindings)
 

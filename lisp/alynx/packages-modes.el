@@ -28,8 +28,8 @@
   ;; I am a modern guy.
   :hook
   ((c-mode . (lambda ()
-               (setq comment-start "//")
-               (setq comment-end "")))))
+               (setq-local comment-start "//")
+               (setq-local comment-end "")))))
 
 (use-package elisp-mode
   ;; `C-j` is used by `join-next-line`.

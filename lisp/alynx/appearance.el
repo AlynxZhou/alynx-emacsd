@@ -56,7 +56,7 @@ Unlike `toggle-frame-maximized', which only toggles selected frame."
 (defun set-fill-column-indicator (num)
   "Set `fill-column-indicator' to NUM chars."
   (interactive `(,(read-number "Fill column indicator (chars): " 80)))
-  (setq display-fill-column-indicator-column (+ 1 num))
+  (setq-local display-fill-column-indicator-column (+ 1 num))
   (set-fill-column num)
   (display-fill-column-indicator-mode 1))
 

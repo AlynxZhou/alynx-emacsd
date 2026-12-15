@@ -197,7 +197,7 @@ If NUM is negative, indent offset will be nil."
   "Mark this buffer to set tab width to NUM chars."
   (interactive `(,(read-number "Tab width (chars): " 8)))
   (setq num (max num 0))
-  (setq tab-width num))
+  (setq-local tab-width num))
 
 (defconst alynx/skip-guess-indent-modes '(lisp-mode
                                           emacs-lisp-mode

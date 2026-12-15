@@ -152,6 +152,10 @@
      `(lsp-bridge-diagnostics-warning-face ((t (:underline (:color ,warning)))))
      `(lsp-bridge-diagnostics-info-face ((t (:underline (:color ,info)))))
      `(lsp-bridge-diagnostics-hint-face ((t (:underline (:color ,fg)))))
+     ;; `acm-mode` always generates colors by itself, so those are useless.
+     ;; `(acm-frame-default-face ((t (:background ,bg-1))))
+     ;; `(acm-frame-select-face ((t (:background ,selection :foreground ,accent))))
+     ;; `(acm-frame-border-face ((t (:background ,border))))
 
      ;; Trailing whitespace.
      ;; This is different from the package called `whitespace`.

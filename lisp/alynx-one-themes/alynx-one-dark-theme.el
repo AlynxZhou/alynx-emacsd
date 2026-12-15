@@ -51,6 +51,10 @@
 
 (alynx-one--set-faces 'alynx-one-dark alynx-one--dark-colors)
 
+;; Emacs automatically decides this for GUI frames, but not TUI frames, and
+;; `acm-mode` requires this to correctly generate its colors.
+(custom-theme-set-variables 'alynx-one-dark '(frame-background-mode 'dark))
+
 (provide-theme 'alynx-one-dark)
 
 ;;; alynx-one-dark-theme.el ends here.

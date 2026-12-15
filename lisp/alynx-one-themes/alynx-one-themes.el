@@ -83,7 +83,7 @@
      `(error ((t (:foreground ,error :weight bold))))
      `(link ((t (:foreground ,blue :underline t :weight bold))))
      `(link-visited ((t (:foreground ,blue :underline t :weight normal))))
-     `(cursor ((t (:background ,accent))))
+     `(cursor ((t (:foreground ,bg :background ,accent))))
      ;; `gutter` is good for it.
      `(fringe ((t (:foreground ,gutter :background unspecified))))
      ;; Don't set `:distant-foreground` for `region`, it adds this to indent

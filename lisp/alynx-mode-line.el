@@ -200,29 +200,19 @@ order provided)."
   :group 'alynx-mode-line
   :type '(alist :key-type symbol :value-type sexp))
 
-(defface alynx-mode-line-face-window-selected
-  `((t (:inherit (cursor))))
-  "Face used to hint selected window."
+(defface alynx-mode-line-face-buffer-status-none
+  '((t (:inherit (cursor) :weight normal)))
+  "Face used for no state in buffer status indicator."
   :group 'alynx-mode-line-faces)
 
 (defface alynx-mode-line-face-buffer-status-modified
   '((t (:inherit (error) :weight normal :inverse-video t)))
-  "Face used for the ':buffer-modified' buffer status indicator."
+  "Face used for modified state in buffer status indicator."
   :group 'alynx-mode-line-faces)
 
 (defface alynx-mode-line-face-buffer-status-read-only
   '((t (:inherit (shadow) :weight normal :inverse-video t)))
-  "Face used for the ':buffer-read-only' buffer status indicator."
-  :group 'alynx-mode-line-faces)
-
-(defface alynx-mode-line-face-buffer-status-narrowed
-  '((t (:inherit (warning) :weight normal :inverse-video t)))
-  "Face used for the ':buffer-narrowed' buffer status indicator."
-  :group 'alynx-mode-line-faces)
-
-(defface alynx-mode-line-face-buffer-status-popper
-  '((t (:inherit (warning) :weight normal :inverse-video t)))
-  "Face used for the ':buffer-popper' buffer status indicator."
+  "Face used for read only state in buffer status indicator."
   :group 'alynx-mode-line-faces)
 
 (defface alynx-mode-line-face-buffer-name
@@ -272,28 +262,40 @@ order provided)."
 
 (defun alynx-mode-line--segment-buffer-status ()
   "Display an indicator to represent the status of the current buffer."
-  (let ((glyph :buffer-none)
-        (face 'alynx-mode-line-face-window-selected))
-   (cond
-    ((buffer-narrowed-p)
-      (setq glyph :buffer-narrowed)
-      (setq face 'alynx-mode-line-face-buffer-status-narrowed))
-    ((and (bound-and-true-p popper-mode) (popper-popup-p (current-buffer)))
-     (setq glyph :buffer-popper)
-     (setq face 'alynx-mode-line-face-buffer-status-popper))
-    ((and (buffer-file-name (buffer-base-buffer)) (buffer-modified-p))
-     (setq glyph :buffer-modified)
-     (setq face 'alynx-mode-line-face-buffer-status-modified))
-    ((and (buffer-file-name (buffer-base-buffer)) buffer-read-only)
-     (setq glyph :buffer-read-only)
-     (setq face 'alynx-mode-line-face-buffer-status-read-only))
-    (t
-     (setq glyph :buffer-none)
-     (setq face 'alynx-mode-line-face-window-selected)))
-   ;; Buffer status is 1. special 2. special 3. special.
-   (propertize
-      (alynx-mode-line--concat-with-separator (alynx-mode-line--get-glyph glyph))
-      'face face)))
+  (let* ((buffer-file-backed (buffer-file-name (buffer-base-buffer)))
+         (narrowed (buffer-narrowed-p))
+         (popper (and (bound-and-true-p popper-mode)
+                      (popper-popup-p (current-buffer))))
+         (modified (and buffer-file-backed (buffer-modified-p)))
+         (read-only (and buffer-file-backed buffer-read-only))
+         (glyph :buffer-none)
+         (face 'alynx-mode-line-face-buffer-status-none))
+    ;; Decouple glyph and face by using glyph for extended states and using face
+    ;; for basic states, so we still know the basic status of a narrowed buffer.
+    ;;
+    ;; A small problem is that you could narrow a popper buffer, but why?
+    ;;
+    ;; It is intended to use different sequences for face and glyph, because
+    ;; Emacs allows you to first modifiy a buffer and then make it read only via
+    ;; `C-x C-q`, though I think you should not do this, so we need to show both
+    ;; of those two states.
+    ;;
+    ;; We should never lose modified state, so it takes higher priority than read
+    ;; only state as basic states.
+    (cond
+     (narrowed (setq glyph :buffer-narrowed))
+     (popper (setq glyph :buffer-popper))
+     (read-only (setq glyph :buffer-read-only))
+     (modified (setq glyph :buffer-modified))
+     (t (setq glyph :buffer-none)))
+    (cond
+     (modified (setq face 'alynx-mode-line-face-buffer-status-modified))
+     (read-only (setq face 'alynx-mode-line-face-buffer-status-read-only))
+     (t (setq face 'alynx-mode-line-face-buffer-status-none)))
+    ;; Buffer status is 1. special 2. special 3. special.
+    (propertize
+     (alynx-mode-line--concat-with-separator (alynx-mode-line--get-glyph glyph))
+     'face face)))
 
 (defun alynx-mode-line--segment-buffer-name ()
   "Display the name of the current buffer."
@@ -640,23 +642,25 @@ The mode line should fit the `window-width' with space between."
 (defun alynx-mode-line--format ()
   "Update `alynx-mode-line--formatted' and return its symbol."
   (setq alynx-mode-line--formatted
-        (alynx-mode-line--propertize
-         (alynx-mode-line--align
-          ;; Left.
-          (concat (alynx-mode-line--segment-buffer-status)
-                  (alynx-mode-line--segment-buffer-name)
-                  (alynx-mode-line--segment-cursor-position))
-          ;; Right.
-          (concat (alynx-mode-line--segment-word-count)
-                  (alynx-mode-line--segment-indentation-style)
-                  (alynx-mode-line--segment-eol-type)
-                  (alynx-mode-line--segment-encoding)
-                  (alynx-mode-line--segment-major-mode)
-                  (alynx-mode-line--segment-vc)
-                  (alynx-mode-line--segment-checker)
-                  (alynx-mode-line--segment-keybinding)
-                  (alynx-mode-line--segment-process)
-                  (alynx-mode-line--segment-misc-info)))))
+        ;; Buffer status is 1. special 2. special 3. special.
+        (concat (alynx-mode-line--segment-buffer-status)
+                (alynx-mode-line--propertize
+                 (alynx-mode-line--align
+                  ;; Left.
+                  (concat
+                   (alynx-mode-line--segment-buffer-name)
+                   (alynx-mode-line--segment-cursor-position))
+                  ;; Right.
+                  (concat (alynx-mode-line--segment-word-count)
+                          (alynx-mode-line--segment-indentation-style)
+                          (alynx-mode-line--segment-eol-type)
+                          (alynx-mode-line--segment-encoding)
+                          (alynx-mode-line--segment-major-mode)
+                          (alynx-mode-line--segment-vc)
+                          (alynx-mode-line--segment-checker)
+                          (alynx-mode-line--segment-keybinding)
+                          (alynx-mode-line--segment-process)
+                          (alynx-mode-line--segment-misc-info))))))
   ;; HACK: Return the symbol, not the string.
   'alynx-mode-line--formatted)
 

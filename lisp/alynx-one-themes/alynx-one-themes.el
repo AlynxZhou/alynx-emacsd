@@ -137,9 +137,6 @@
      `(window-divider-first-pixel ((t (:inherit (window-divider)))))
      `(window-divider-last-pixel ((t (:inherit (window-divider)))))
 
-     ;; Custom.
-     `(custom-state ((t (:inherit (success)))))
-
      ;; Flyspell.
      `(flyspell-duplicate ((t (:underline (:color ,warning)))))
      `(flyspell-incorrect ((t (:underline (:color ,error)))))

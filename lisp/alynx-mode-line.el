@@ -419,7 +419,8 @@ order provided)."
 
 (defvar-local alynx-mode-line--checker-flycheck-text nil)
 
-(defvar flycheck-current-errors nil)
+;; Declare variables we use from Flycheck.
+(defvar flycheck-current-errors)
 
 (declare-function flycheck-count-errors "flycheck" (errors))
 
@@ -577,19 +578,32 @@ Checkers checked, in order: `flycheck', `flymake'."
     (unless (string-blank-p misc-info)
       (alynx-mode-line--concat-with-separator (string-trim misc-info)))))
 
-;; `eval-expression` uses `eldoc-minibuffer-message` to display function headers
-;; on mode line (because minibuffer is used to input), but the function has
-;; problems, it addes a segment to selected buffer or lowest buffer, but cannot
-;; remove the segment, so if you have many buffers previously added the segment
-;; by it, they will both show it. So just don't show it on mode line, and if you
-;; really wants function header tips, you could first use `*scratch*` buffer and
-;; then copy and paste it to `eval-expression`.
+;; `eval-expression` uses `eldoc-message-function` to display function signatures
+;; on the mode line, because the minibuffer is occupied by user input, which is
+;; `eldoc-minibuffer-message` by default. However, `eldoc-minibuffer-message`
+;; permanently prepends `eldoc-mode-line-string` to the buffer-local
+;; `mode-line-format` of the window above the minibuffer and never removes it,
+;; which causes multiple previously visited buffers to display the global
+;; `eldoc-mode-line-string` at the same time.
 ;;
-;; TODO: Maybe a better solution is save previous mode line and restore it, I am
-;; not sure about how to do it properly.
-(defun alynx-mode-line--eldoc-minibuffer-message (format-string &rest args)
-  "Display message specified by FORMAT-STRING and ARGS if not in minibuffer."
-  (unless (minibufferp)
+;; Instead of modifing `mode-line-format` or advising `eldoc-minibuffer-message`,
+;; we set `eldoc-message-function` to display the signature at the end of the
+;; minibuffer via `minibuffer-message`.
+;;
+;; Declare variables we use from Eldoc.
+(defvar eldoc-message-function)
+(defvar alynx-mode-line--original-eldoc-message-function nil
+  "Backup of the original `eldoc-message-function'.")
+(defun alynx-mode-line--eldoc-message (format-string &rest args)
+  "Display message specified by FORMAT-STRING and ARGS.
+
+In the minibuffer, display the message at the end of the minibuffer text via
+`minibuffer-message' instead of modifying the mode line."
+  (if (minibufferp)
+      (when (stringp format-string)
+        ;; Disable timeout so the signature stays visible while reading.
+        (let ((minibuffer-message-timeout nil))
+          (apply #'minibuffer-message format-string args)))
     (apply #'message format-string args)))
 
 (defvar alynx-mode-line--original mode-line-format
@@ -686,8 +700,10 @@ The mode line should fit the `window-width' with space between."
   (add-hook 'after-save-hook #'alynx-mode-line--vc-update-segment)
   (advice-add 'vc-refresh-state :after #'alynx-mode-line--vc-update-segment)
 
-  (advice-add 'eldoc-minibuffer-message :override
-              #'alynx-mode-line--eldoc-minibuffer-message)
+  ;; Save and override `eldoc-message-function`.
+  (setq alynx-mode-line--original-eldoc-message-function
+        (and (boundp 'eldoc-message-function) eldoc-message-function))
+  (setq eldoc-message-function #'alynx-mode-line--eldoc-message)
 
   ;; Save previous value of `mode-line-format`, it's a buffer-local variable and
   ;; we only save global value here.
@@ -717,8 +733,10 @@ The mode line should fit the `window-width' with space between."
   (remove-hook 'after-save-hook #'alynx-mode-line--vc-update-segment)
   (advice-remove 'vc-refresh-state #'alynx-mode-line--vc-update-segment)
 
-  (advice-remove 'eldoc-minibuffer-message
-                 #'alynx-mode-line--eldoc-minibuffer-message)
+  ;; Restore the original `eldoc-message-function`.
+  (when alynx-mode-line--original-eldoc-message-function
+    (setq eldoc-message-function
+          alynx-mode-line--original-eldoc-message-function))
 
   ;; Restore the original value of `mode-line-format`, we still only handle
   ;; global value.

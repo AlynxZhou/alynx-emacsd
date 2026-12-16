@@ -91,8 +91,12 @@
      ;; works, but not for indent guides. It's just hard to know when Emacs
      ;; decides to use `:distant-foreground`.
      `(region ((t (:background ,selection :extend t))))
-     `(highlight ((t (:background ,bg-hl))))
+     ;; Highlighted current line in buffer.
      `(hl-line ((t (:background ,bg-hl :extend t))))
+     ;; Highlighted current line in minibuffer, because there is no cursor in
+     ;; minibuffer candidate list, we need this to be lighter than `hl-line`, and
+     ;; it is sefe to use `selection` because there won't be region in list.
+     `(highlight ((t (:background ,selection))))
      ;; For mode line and header line, use UI colors, so they are different from
      ;; editing area.
      `(header-line ((t (:background ,overlay-bg))))
@@ -187,17 +191,21 @@
      `(compilation-mode-line-exit ((t (:inherit (compilation-info) :weight bold))))
      `(compilation-mode-line-fail ((t (:inherit (compilation-error) :weight bold))))
 
-     ;; Isearch.
+     ;; Search and replace.
+     ;; `isearch`: current selected match during search.
+     ;; `query-replace`: current match being prompted during replacement.
+     ;; `lazy-highlight`: other matches in buffer during search and replace.
      `(isearch ((t (:foreground ,bg :background ,orange))))
      `(isearch-fail ((t (:foreground ,error :background unspecified))))
-     `(lazy-highlight ((t (:background ,result-marker :underline ,accent))))
-
-     ;; Replace.
-     `(match ((t (:inherit (lazy-highlight) :weight bold))))
+     `(lazy-highlight ((t (:background ,result-marker :underline ,blue))))
      `(query-replace ((t (:inherit (isearch)))))
 
+     ;; Match in result / candidate lists (e.g., `occur`, `grep`, `xref-match`,
+     ;; `consult-highlight-match`, `orderless-match-face-0`).
+     `(match ((t (:foreground ,blue :weight bold))))
+
      ;; Orderless.
-     `(orderless-match-face-0 ((t (:foreground ,blue :weight bold))))
+     `(orderless-match-face-0 ((t (:inherit (match)))))
      `(orderless-match-face-1 ((t (:foreground ,purple :weight bold))))
      `(orderless-match-face-2 ((t (:foreground ,green :weight bold))))
      `(orderless-match-face-3 ((t (:foreground ,orange :weight bold))))

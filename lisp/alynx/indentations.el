@@ -299,6 +299,7 @@ If NUM is negative, indent offset will be nil."
                                        (emacs-lisp-mode space -1)
                                        (lisp-interaction-mode space -1)
                                        (js-mode space 2)
+                                       (js-ts-mode space 2)
                                        (js2-mode space 2)
                                        (json-ts-mode space 2)
                                        (typescript-ts-mode space 2)

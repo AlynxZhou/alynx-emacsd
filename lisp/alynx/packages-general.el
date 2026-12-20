@@ -282,9 +282,12 @@
   :defer 1
   :bind
   (:map ghostel-semi-char-mode-map
-        ("C-s"  . consult-line))
+        ("C-s" . consult-line))
   :hook
-  ((ghostel-mode . (lambda () (setq-local show-trailing-whitespace nil))))
+  ((ghostel-mode . (lambda ()
+                     (setq-local show-trailing-whitespace nil)
+                     ;; It is not so meaningful to show gutter in terminal.
+                     (display-line-numbers-mode -1))))
   :config
   (add-to-list 'ghostel-eval-cmds
                '("magit-status-setup-buffer" magit-status-setup-buffer)))

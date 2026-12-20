@@ -192,6 +192,19 @@ You could create a `emacs` script with following content to run Emacs from shell
 ```bash
 #!/bin/bash
 
+# Use GNU coreutils.
+export PATH="/opt/homebrew/opt/coreutils/libexec/gnubin:${PATH}"
+# Use GNU grep.
+export PATH="/opt/homebrew/opt/grep/libexec/gnubin:${PATH}"
+# Use GNU find.
+export PATH="/opt/homebrew/opt/findutils/libexec/gnubin:${PATH}"
+# Use GNU sed.
+export PATH="/opt/homebrew/opt/gnu-sed/libexec/gnubin:${PATH}"
+# Use GNU tar.
+export PATH="/opt/homebrew/opt/gnu-tar/libexec/gnubin:${PATH}"
+# Self built Emacs.app.
+# The actual binary is called `Emacs`, but macOS is not case sensitive.
+export PATH="/Applications/Emacs.app/Contents/MacOS:/Applications/Emacs.app/Contents/MacOS/bin:${PATH}"
 /Applications/Emacs.app/Contents/MacOS/Emacs "${@}"
 ```
 
@@ -200,6 +213,19 @@ You could create a `emacsclient` script with following content to run Emacs clie
 ```bash
 #!/bin/bash
 
+# Use GNU coreutils.
+export PATH="/opt/homebrew/opt/coreutils/libexec/gnubin:${PATH}"
+# Use GNU grep.
+export PATH="/opt/homebrew/opt/grep/libexec/gnubin:${PATH}"
+# Use GNU find.
+export PATH="/opt/homebrew/opt/findutils/libexec/gnubin:${PATH}"
+# Use GNU sed.
+export PATH="/opt/homebrew/opt/gnu-sed/libexec/gnubin:${PATH}"
+# Use GNU tar.
+export PATH="/opt/homebrew/opt/gnu-tar/libexec/gnubin:${PATH}"
+# Self built Emacs.app.
+# The actual binary is called `Emacs`, but macOS is not case sensitive.
+export PATH="/Applications/Emacs.app/Contents/MacOS:/Applications/Emacs.app/Contents/MacOS/bin:${PATH}"
 /Applications/Emacs.app/Contents/MacOS/bin/emacsclient "${@}"
 ```
 
@@ -210,8 +236,20 @@ You could create a shortcut on macOS with Shortcuts.app so you could call `emacs
 ```bash
 #!/bin/bash
 
-# Make sure it can find Emacs binary and socket when calling from Shortcuts.
-export PATH="${HOME}/bin:${PATH}"
+# Use GNU coreutils.
+export PATH="/opt/homebrew/opt/coreutils/libexec/gnubin:${PATH}"
+# Use GNU grep.
+export PATH="/opt/homebrew/opt/grep/libexec/gnubin:${PATH}"
+# Use GNU find.
+export PATH="/opt/homebrew/opt/findutils/libexec/gnubin:${PATH}"
+# Use GNU sed.
+export PATH="/opt/homebrew/opt/gnu-sed/libexec/gnubin:${PATH}"
+# Use GNU tar.
+export PATH="/opt/homebrew/opt/gnu-tar/libexec/gnubin:${PATH}"
+# Self built Emacs.app.
+# The actual binary is called `Emacs`, but macOS is not case sensitive.
+export PATH="/Applications/Emacs.app/Contents/MacOS:/Applications/Emacs.app/Contents/MacOS/bin:${PATH}"
+# Make sure it can find Emacs and socket when calling from Shortcuts.
 export TMPDIR="$(getconf DARWIN_USER_TEMP_DIR)"
 
 # Supress outputs and results otherwise Shortcuts.app will send notification.

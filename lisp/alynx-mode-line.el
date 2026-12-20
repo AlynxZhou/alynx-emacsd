@@ -32,7 +32,7 @@
     (:vc-needs-merge . ">")
     (:vc-needs-update . "v")
     (:vc-conflict . "x")
-    (:vc-good . "-"))
+    (:vc-good . ""))
   "Set of ASCII glyphs.")
 
 (defgroup alynx-mode-line nil
@@ -43,6 +43,11 @@
   "Faces used by alynx-mode-line."
   :group 'alynx-mode-line
   :group 'faces)
+
+(defcustom alynx-mode-line-show-cursor-position t
+  "When non-nil, show the cursor position of the current buffer."
+  :group 'alynx-mode-line
+  :type 'boolean)
 
 (defcustom alynx-mode-line-show-word-count nil
   "When non-nil, show the number of words in text mode.
@@ -66,13 +71,13 @@ If a region is active, count the region, otherwise the whole buffer."
   :group 'alynx-mode-line
   :type 'boolean)
 
-(defcustom alynx-mode-line-show-cursor-position t
-  "When non-nil, show the cursor position of the current buffer."
+(defcustom alynx-mode-line-show-major-mode t
+  "When non-nil, show the name of the major mode of the current buffer."
   :group 'alynx-mode-line
   :type 'boolean)
 
-(defcustom alynx-mode-line-show-major-mode t
-  "When non-nil, show the name of the major mode of the current buffer."
+(defcustom alynx-mode-line-show-keybinding-repeat t
+  "When non-nil, show the repeat counter of the current keybinding."
   :group 'alynx-mode-line
   :type 'boolean)
 
@@ -309,11 +314,19 @@ order provided)."
   "Display the position of the cursor in the current buffer."
   (when alynx-mode-line-show-cursor-position
     (alynx-mode-line--concat-with-separator
-     (format-mode-line "%l:%c")
+     ;; (format-mode-line "%l:%c")
+     ;; I don't see any reason of only showing line or column number, but I keep
+     ;; compatible with the default mode line.
+     (when line-number-mode
+       (format-mode-line "%l"))
+     (when (and line-number-mode column-number-mode)
+       ":")
+     (when column-number-mode
+       (format-mode-line "%c"))
      ;; Cursor point is a little bit useless and takes too much room.
      ;; (format " %d" (point))
      ;; The correct way to limit `Bottom` to `Bot`, see `mode-line-position`.
-     (format " %s" (format-mode-line '(-3 "%p")))
+     (concat " " (format-mode-line '(-3 "%p")))
      (when (use-region-p)
        (let* ((beg (region-beginning))
               (end (region-end))
@@ -408,7 +421,7 @@ order provided)."
               (setq face nil)))
             (if face
                 (propertize
-                 (concat branch " " (alynx-mode-line--get-glyph glyph))
+                 (concat branch (alynx-mode-line--get-glyph glyph))
                  'face face)
               branch)))))
 
@@ -454,13 +467,13 @@ Counts will be returned in an alist as the `cdr' of the following keys:
            (let-alist (alynx-mode-line--checker-flycheck-count)
              (cond
               ((> .error-count 0)
-               (propertize (format "E %d" .all-count)
+               (propertize (format "%dE" .all-count)
                            'face 'alynx-mode-line-face-status-error))
               ((> .warning-count 0)
-               (propertize (format "W %d" .all-count)
+               (propertize (format "%dW" .all-count)
                            'face 'alynx-mode-line-face-status-warning))
               ((> .info-count 0)
-               (propertize (format "I %d" .all-count)
+               (propertize (format "%dI" .all-count)
                            'face 'alynx-mode-line-face-status-info))
               ((zerop .all-count) nil))))
           ;; ('running "Checking")
@@ -523,13 +536,13 @@ Counts will be returned in an alist as the cdr of the following keys:
              ;;                  (flymake-reporting-backends))
              ;;  "Checking")
              ((> .error-count 0)
-              (propertize (format "E %d" .all-count)
+              (propertize (format "%dE" .all-count)
                           'face 'alynx-mode-line-face-status-error))
              ((> .warning-count 0)
-              (propertize (format "W %d" .all-count)
+              (propertize (format "%dW" .all-count)
                           'face 'alynx-mode-line-face-status-warning))
              ((> .info-count 0)
-              (propertize (format "I %d" .all-count)
+              (propertize (format "%dI" .all-count)
                           'face 'alynx-mode-line-face-status-info)))))))
 
 (defun alynx-mode-line--segment-checker-flymake ()
@@ -556,7 +569,9 @@ Checkers checked, in order: `flycheck', `flymake'."
     ;; Don't use "%k%c%r", because `keycast-format` adds extra padding for "%k".
     (let ((key (keycast-format "%K"))
           (command (keycast-format "%C"))
-          (repeat (keycast-format "%r")))
+          (repeat (if alynx-mode-line-show-keybinding-repeat
+                      (keycast-format "%r")
+                    nil)))
       ;; `propertize` complains about `nil`.
       (when (and key command)
         (alynx-mode-line--concat-with-separator

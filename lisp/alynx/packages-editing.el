@@ -31,23 +31,6 @@
   (auto-save-file-name-transforms
    `((".*" ,(locate-user-emacs-file ".local/backup/") t))))
 
-(use-package simple
-  ;; :config
-  ;; This only affects the built-in mode line.
-  ;; (line-number-mode 1)
-  ;; (column-number-mode 1)
-  ;; This makes it hard to copy spaces so I disable it.
-  ;; (kill-ring-deindent-mode 1)
-  :hook ((overwrite-mode . (lambda () (if overwrite-mode
-        	                          (setq-local cursor-type 'box)
-                                        (kill-local-variable 'cursor-type)))))
-  :custom
-  ;; By default if you press backspace on indentations, Emacs will turn a tab
-  ;; into spaces and delete one space, I think no one likes this.
-  (backward-delete-char-untabify-method nil)
-  (kill-do-not-save-duplicates t)
-  (shell-command-prompt-show-cwd t))
-
 ;; See <https://dougie.io/emacs/indentation/>.
 ;;
 ;; Auto-indent line when pressing enter.

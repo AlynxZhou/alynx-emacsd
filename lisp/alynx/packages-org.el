@@ -25,7 +25,8 @@
   :custom
   (org-directory (expand-file-name "~/org"))
   (org-default-notes-file (expand-file-name "notes.org" org-directory))
-  (org-agenda-files `(,org-default-notes-file))
+  (org-agenda-files `(,org-default-notes-file
+                      ,(expand-file-name "archives.org" org-directory)))
   (org-capture-templates '(("t" "Task 任务" entry
                             (file+headline org-default-notes-file "任务")
                             "* TODO %<%Y-%m-%d %H:%M:%S> %?\n"

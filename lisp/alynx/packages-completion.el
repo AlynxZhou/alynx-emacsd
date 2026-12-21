@@ -111,9 +111,6 @@
   ;; relevant when you use the default completion UI.
   :hook
   ((completion-list-mode . consult-preview-at-point-mode))
-  ;; Make Flycheck happy.
-  :functions
-  (consult--customize-put)
   :config
   ;; Optionally tweak the register preview window. This adds thin lines, sorts
   ;; and hides the mode line of the window.

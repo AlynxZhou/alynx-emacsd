@@ -231,6 +231,9 @@
 (use-package dired
   :hook
   ((dired-mode . diff-hl-dired-mode))
+  :bind
+  ;; By default `C-x C-d` is for `list-directory`, which is useless.
+  (("C-x C-d" . dired))
   :custom
   (dired-dwim-target t)
   (dired-listing-switches "-alh --group-directories-first"))

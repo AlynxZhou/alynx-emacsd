@@ -39,8 +39,24 @@
   :config
   (marginalia-mode 1))
 
+;; By default `TAB` inserts a candidate to input and `RET` submits input, for
+;; directory, `RET` submits it and opens with Dired, however, it is more useful
+;; to insert a directory so we can continue completing it. This changes the
+;; behavior to shell-style: `TAB` cycles candidates and `M-TAB` inserts a
+;; candidate, `RET` inserts a directory or submits a file, if you want to submit
+;; a directory to open it with Dired, use `C-<return>`.
 (use-package vertico
   :ensure t
+  :demand t
+  :bind
+  (:map vertico-map
+        ("TAB" . vertico-next)
+        ("<backtab>" . vertico-previous)
+        ("M-TAB" . vertico-insert)
+        ;; ("DEL" . vertico-directory-delete-char)
+        ;; ("M-DEL" . vertico-directory-delete-word)
+        ("RET" . vertico-directory-enter)
+        ("C-<return>" . vertico-exit))
   :config
   (vertico-mode 1)
   :custom

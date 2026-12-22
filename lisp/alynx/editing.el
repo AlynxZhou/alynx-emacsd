@@ -33,6 +33,8 @@ If joining two comment lines, remove the comment prefix from the next line."
           (replace-match ""))))
     ;; Remove spaces between lines first, then fix spaces if both sides are
     ;; non-CJK characters.
+    ;;
+    ;; FIXME: Space is deleted with comma.
     (delete-horizontal-space)
     (unless (and (looking-back cjk-regexp (line-beginning-position))
                  (looking-at cjk-regexp))

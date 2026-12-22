@@ -22,6 +22,8 @@
                (emacs-init-time "%.2fs")))))
 
 ;; Ensure a GUI frame after restarting Emacs daemon in a GUI frame.
+;;
+;; FIXME: Does not work if Emacs daemon is not started via shell (like shortcut).
 (advice-add 'restart-emacs :before
             (lambda (&rest _)
               (when (and (daemonp) (display-graphic-p))

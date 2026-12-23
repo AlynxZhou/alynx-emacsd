@@ -74,7 +74,7 @@
   :ensure t
   :bind
   (("C-s" . consult-line)
-   ("C-M-s" . consult-ripgrep)
+   ("C-M-s" . smarter-consult-grep)
    ([remap switch-to-buffer] . consult-buffer)
    ([remap switch-to-buffer-other-window] . consult-buffer-other-window)
    ([remap switch-to-buffer-other-frame] . consult-buffer-other-frame)
@@ -89,9 +89,9 @@
    ;; `M-s` bindings (`search-map`).
    ("M-s d" . consult-find)
    ("M-s D" . consult-locate)
-   ("M-s g" . consult-grep)
+   ;; ("M-s g" . consult-grep)
    ("M-s G" . consult-git-grep)
-   ("M-s r" . consult-ripgrep)
+   ;; ("M-s r" . consult-ripgrep)
    ("M-s l" . consult-line)
    ("M-s L" . consult-line-multi)
    ("M-s k" . consult-keep-lines)
@@ -131,18 +131,25 @@
   ;; Optionally tweak the register preview window. This adds thin lines, sorts
   ;; and hides the mode line of the window.
   (advice-add 'register-preview :override 'consult-register-window)
+  (defun smarter-consult-grep ()
+    "Run `consult-ripgrep' if `rg' is available, otherwise `consult-grep'."
+    (interactive)
+    (call-interactively (if (executable-find "rg" t)
+                            'consult-ripgrep
+                          'consult-grep)))
   ;; Press `C-s` twice to search last item.
   (defvar alynx/consult-line-map
     (let ((map (make-sparse-keymap)))
       (define-key map (kbd "C-s") 'previous-history-element)
       map))
   (consult-customize consult-line :keymap alynx/consult-line-map)
-  ;; Press `C-M-s` twice to ripgrep last item.
-  (defvar alynx/consult-ripgrep-map
+  ;; Press `C-M-s` twice to grep/ripgrep last item.
+  (defvar alynx/consult-grep-map
     (let ((map (make-sparse-keymap)))
       (define-key map (kbd "C-M-s") 'previous-history-element)
       map))
-  (consult-customize consult-ripgrep :keymap alynx/consult-ripgrep-map)
+  (consult-customize consult-grep consult-ripgrep smarter-consult-grep
+                     :keymap alynx/consult-grep-map)
   :custom
   ;; Optionally configure the register formatting. This improves the register
   ;; preview for `consult-register`, `consult-register-load`,

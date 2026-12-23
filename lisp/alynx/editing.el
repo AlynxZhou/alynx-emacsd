@@ -34,11 +34,16 @@ If joining two comment lines, remove the comment prefix from the next line."
     ;; Remove spaces between lines first, then fix spaces if both sides are
     ;; non-CJK characters.
     ;;
-    ;; FIXME: Space is deleted with comma.
+    ;; Use `text-mode-syntax-table' inside comments so characters like `,` or
+    ;; `'` (which have expression-prefix syntax `\s'` in Lisp modes) still get
+    ;; a space after them.
     (delete-horizontal-space)
     (unless (and (looking-back cjk-regexp (line-beginning-position))
                  (looking-at cjk-regexp))
-      (fixup-whitespace))))
+      (if in-comments
+          (with-syntax-table text-mode-syntax-table
+            (fixup-whitespace))
+        (fixup-whitespace)))))
 
 ;; See <https://emacsredux.com/blog/2013/05/22/smarter-navigation-to-the-beginning-of-a-line/>.
 ;;

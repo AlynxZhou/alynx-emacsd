@@ -83,11 +83,23 @@
   :bind
   (("C-;" . comment-dwim)))
 
+(use-package isearch
+  :bind
+  (("M-s i" . isearch-forward)
+   ("M-s I" . isearch-forward)))
+
+(use-package grep
+  :bind
+  (("M-s g" . grep)))
+
 ;; Better keybindings for replace, because `isearch-backward` is hardly used.
 (use-package replace
   :bind
   (("C-r" . query-replace)
-   ("C-M-r" . query-replace-regexp))
+   ("C-M-r" . query-replace-regexp)
+   ("M-s r" . query-replace)
+   ("M-s R" . query-replace-regexp)
+   ("M-s o" . occur))
   :custom
   ;; No, don't do case insensitive replace.
   (case-fold-search nil))

@@ -167,7 +167,16 @@
   (native-comp-async-report-warnings-errors 'silent))
 
 (use-package compile
-  :defer t
+  :bind
+  (("C-x c" . smarter-compile)
+   ("<f9>" . smarter-compile))
+  :config
+  (defun smarter-compile ()
+    "Run `project-compile' if in a project, otherwise run `compile'."
+    (interactive)
+    (call-interactively (if (project-current)
+                            'project-compile
+                          'compile)))
   :custom
   (compilation-scroll-output t)
   ;; Don't set that, very annoying.
@@ -175,10 +184,7 @@
   (compilation-max-output-line-length nil))
 
 (use-package project
-  ;; I hardly do single-file compiling.
-  :bind
-  (("C-x c" . project-compile)
-   ("<f9>" . project-compile))
+  :defer t
   :custom
   (project-list-file (locate-user-emacs-file ".local/projects.eld")))
 

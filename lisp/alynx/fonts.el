@@ -50,7 +50,7 @@
 (defun alynx/clear-and-set-fallback-fonts ()
   "Clear fontset and set fallback fonts."
   (dolist (charset '(han kana hangul symbol cjk-misc bopomofo))
-    ;; FIXME: Not sure why Emacs prefers Sarasa Fixed, even I add Noto Sans Mono
+    ;; HACK: Not sure why Emacs prefers Sarasa Fixed, even I add Noto Sans Mono
     ;; CJK SC before it, I have to clear the list before adding fonts.
     (set-fontset-font t charset nil)
     ;; Prepend to the beginning of charset font lists.

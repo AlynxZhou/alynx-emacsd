@@ -371,7 +371,7 @@
    (nxml-mode . rainbow-mode)
    (yaml-ts-mode . rainbow-mode))
   :config
-  ;; FIXME: To make Flycheck happy, before we fix `:functions`.
+  ;; HACK: To make Flycheck happy, before we fix `:functions`.
   (declare-function rainbow-x-color-luminance "rainbow-mode" (color))
   ;; Using overlay so it has higher priority than `hl-line`. After Emacs 29 we
   ;; have fantastic optimizations about overlay so it won't be a problem.
